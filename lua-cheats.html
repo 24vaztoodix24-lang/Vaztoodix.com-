@@ -114,6 +114,7 @@ html, body {
 .center-panel {
   flex: 1; display: flex; flex-direction: column; gap: 8px;
   min-width: 0; min-height: 0; overflow-y: auto;
+  padding-right: 4px;
   -webkit-overflow-scrolling: touch;
 }
 .center-panel::-webkit-scrollbar { width: 6px; }
@@ -124,26 +125,19 @@ html, body {
 .panel-header {
   background: rgba(15, 15, 25, 0.7);
   border: 1px solid rgba(255, 60, 60, 0.4);
-  border-radius: 12px; padding: 10px 14px; flex-shrink: 0;
+  border-radius: 12px; padding: 8px 14px; flex-shrink: 0;
 }
-.panel-header h2 { font-size: 15px; margin-bottom: 2px; }
+.panel-header h2 { font-size: 14px; margin-bottom: 2px; }
 .panel-header p { font-size: 11px; color: #999; }
 .video-section {
   background: rgba(15, 15, 25, 0.75);
   border: 1px solid rgba(255, 60, 60, 0.4);
   border-radius: 12px;
-  padding: 10px;
+  padding: 8px 10px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-.video-header-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 .video-title {
   font-size: 12px;
@@ -156,126 +150,7 @@ html, body {
 .video-title::before {
   content: "▶";
   color: #ff0000;
-  font-size: 14px;
-}
-.yt-subcat-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.yt-subcat-btn {
-  padding: 4px 10px;
-  border-radius: 7px;
-  font-size: 11px;
-  font-weight: bold;
-  cursor: pointer;
-  border: 1px solid rgba(255, 60, 60, 0.35);
-  background: rgba(25, 25, 40, 0.85);
-  color: #d8d8ea;
-  transition: 0.15s;
-}
-.yt-subcat-btn.active {
-  background: linear-gradient(135deg, #ff5555, #aa0000);
-  color: #fff;
-  border-color: #ff9999;
-}
-.yt-lib-panel {
-  background: rgba(10, 10, 18, 0.72);
-  border: 1px solid rgba(255, 60, 60, 0.25);
-  border-radius: 9px;
-  padding: 9px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.yt-lib-form {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto auto;
-  gap: 6px;
-  align-items: center;
-}
-.yt-lib-form input {
-  width: 100%;
-  background: #090912;
-  border: 1px solid rgba(255, 215, 0, 0.3);
-  border-radius: 6px;
-  padding: 7px 9px;
-  color: #f0f0f8;
-  font-size: 11px;
-  font-family: inherit;
-}
-.yt-lib-form input:focus {
-  outline: none;
-  border-color: #ffd700;
-}
-.yt-mini-btn {
-  padding: 7px 10px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 215, 0, 0.35);
-  background: rgba(255, 215, 0, 0.12);
-  color: #ffd700;
-  font-size: 11px;
-  font-weight: bold;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.yt-mini-btn:hover { background: rgba(255, 215, 0, 0.22); }
-.yt-mini-btn.primary {
-  background: linear-gradient(135deg, #ffd700, #b8860b);
-  color: #161616;
-  border-color: #fff8b0;
-}
-.yt-mini-btn.danger {
-  border-color: rgba(255, 95, 95, 0.5);
-  background: rgba(255, 95, 95, 0.14);
-  color: #ff8a8a;
-}
-.yt-lib-list {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  max-height: 135px;
-  overflow-y: auto;
-}
-.yt-lib-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 6px 8px;
-  border-radius: 6px;
-  background: rgba(22, 22, 36, 0.85);
-  border: 1px solid rgba(255, 60, 60, 0.2);
-  font-size: 11px;
-}
-.yt-lib-item-title {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: #e8e8f8;
-  cursor: pointer;
-}
-.yt-lib-item-title:hover { color: #ffd700; }
-.yt-lib-item-actions {
-  display: flex;
-  gap: 4px;
-  flex-shrink: 0;
-}
-.yt-active-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-size: 11px;
-  color: #c8c8dc;
-}
-.yt-active-bar a {
-  color: #ffd700;
-  text-decoration: none;
-  font-weight: bold;
+  font-size: 13px;
 }
 .video-wrapper {
   display: flex;
@@ -284,27 +159,26 @@ html, body {
 }
 .video-player {
   flex: 1;
-  position: relative;
-  padding-bottom: 56.25%;
-  height: 0;
+  min-width: 0;
+  height: 145px;
   overflow: hidden;
   border-radius: 10px;
   border: 1px solid rgba(255, 60, 60, 0.3);
   box-shadow: 0 0 20px rgba(255, 60, 60, 0.15);
-  min-height: 0;
+  background: #000;
 }
 .video-player iframe {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
+  width: 100%;
+  height: 100%;
   border: none;
+  display: block;
 }
 .video-playlist {
   width: 170px;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  max-height: 220px;
+  max-height: 145px;
   overflow-y: auto;
   padding-right: 4px;
 }
@@ -363,22 +237,104 @@ html, body {
   transition: 0.15s;
 }
 .playlist-link:hover { background: linear-gradient(135deg, #ff3333, #ee0000); }
-.section-label { font-size: 12px; margin: 10px 0 8px; color: #ff8888; font-weight: bold; }
-.panel-content {
-  flex: 1; overflow-y: auto; padding: 4px;
-  border-radius: 12px; min-height: 0;
-  -webkit-overflow-scrolling: touch;
+
+/* Partie large "Playlists" style bibliothèque YouTube */
+.yt-playlists-banner {
+  background: rgba(15, 15, 25, 0.8);
+  border: 1px solid rgba(255, 60, 60, 0.4);
+  border-radius: 12px;
+  padding: 10px 12px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
-.panel-content::-webkit-scrollbar { width: 6px; }
-.panel-content::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #ff5555, #aa0000);
-  border-radius: 3px;
+.yt-playlists-banner-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 60, 60, 0.45);
+  background: rgba(28, 28, 44, 0.9);
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.yt-playlists-banner-btn:hover {
+  border-color: #ff6666;
+  background: rgba(45, 24, 34, 0.95);
+}
+.yt-playlists-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.yt-pl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 10px;
+  padding: 8px;
+  background: rgba(22, 22, 36, 0.85);
+  border: 1px solid rgba(255, 60, 60, 0.25);
+  transition: 0.15s;
+}
+.yt-pl-card:hover {
+  border-color: #ff6666;
+}
+.yt-pl-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #12121a;
+}
+.yt-pl-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.yt-pl-count {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 10px;
+  font-weight: bold;
+}
+.yt-pl-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: #f0f0f8;
+}
+.yt-pl-meta {
+  font-size: 10px;
+  color: #a0a0b4;
+  line-height: 1.4;
+}
+
+.section-label { font-size: 12px; margin: 8px 0 6px; color: #ff8888; font-weight: bold; }
+.panel-content {
+  padding: 4px;
+  border-radius: 12px;
+  flex-shrink: 0;
 }
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
   gap: 10px;
-  padding-bottom: 20px;
+  padding-bottom: 16px;
 }
 .card {
   background: rgba(25, 25, 40, 0.8);
@@ -464,9 +420,8 @@ html, body {
   .right-panel.collapsed { height: 48px; width: 100%; min-width: unset; }
   .cards-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .video-wrapper { flex-direction: column; }
-  .video-playlist { width: 100%; max-height: 140px; flex-direction: row; flex-wrap: wrap; }
+  .video-playlist { width: 100%; max-height: 120px; flex-direction: row; flex-wrap: wrap; }
   .video-thumb { flex: 1 0 40%; }
-  .yt-lib-form { grid-template-columns: 1fr; }
 }
 @media (max-width: 500px) {
   .cards-grid { grid-template-columns: 1fr; }
@@ -524,24 +479,7 @@ html, body {
     </div>
 
     <div class="video-section">
-      <div class="video-header-row">
-        <div class="video-title">Vidéos explicatives — Scripts Lua, DLL & Cheats</div>
-        <div class="yt-subcat-tabs">
-          <button type="button" class="yt-subcat-btn active" id="tabPlayer">🎬 Lecteur</button>
-          <button type="button" class="yt-subcat-btn" id="tabLibrary">📚 Bibliothèque YouTube</button>
-        </div>
-      </div>
-
-      <div class="yt-lib-panel" id="ytLibraryPanel" style="display:none;">
-        <div class="yt-lib-form">
-          <input type="text" id="ytVideoNameInput" placeholder="Nom de la vidéo...">
-          <input type="text" id="ytVideoUrlInput" placeholder="Lien YouTube (watch?v=..., youtu.be/... ou ID)">
-          <button type="button" class="yt-mini-btn primary" id="btnSaveYtVideo">➕ Ajouter</button>
-          <button type="button" class="yt-mini-btn danger" id="btnResetYtVideos">↺ Défaut</button>
-        </div>
-        <div class="yt-lib-list" id="ytLibraryList"></div>
-      </div>
-
+      <div class="video-title">Vidéos explicatives — Scripts Lua, DLL & Cheats</div>
       <div class="video-wrapper">
         <div class="video-player">
           <iframe id="ytPlayer"
@@ -552,11 +490,14 @@ html, body {
         </div>
         <div class="video-playlist" id="videoPlaylist"></div>
       </div>
+    </div>
 
-      <div class="yt-active-bar">
-        <span id="ytCurrentLabel">Vidéo active : Vidéo 1 — Hack in Steal an Eggs</span>
-        <a id="ytWatchExternal" href="https://www.youtube.com/watch?v=Lfk-ytwkcKo" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube ↗</a>
-      </div>
+    <div class="yt-playlists-banner">
+      <button type="button" class="yt-playlists-banner-btn" id="btnTogglePlaylists">
+        <span>Playlists</span>
+        <span id="playlistsToggleIcon">▼</span>
+      </button>
+      <div class="yt-playlists-grid" id="ytPlaylistsGrid"></div>
     </div>
 
     <div class="panel-content" id="content"></div>
@@ -574,7 +515,7 @@ html, body {
 </main>
 
 <script>
-const DEFAULT_VIDEOS = [
+const VIDEOS = [
   { id: "Lfk-ytwkcKo", title: "Vidéo 1 — Hack in Steal an Eggs" },
   { id: "QR4FyfHRHvE", title: "Vidéo 2 — Roblox Executor" },
   { id: "G1_dpeWWJ1Y", title: "Vidéo 3 — Script Homlander roblox" },
@@ -584,12 +525,20 @@ const DEFAULT_VIDEOS = [
   { id: "Mpwpx9AfyyE", title: "Vidéo 7 — Script Fruit spawner & luck " },
   { id: "YksZQr836kc", title: "Vidéo 8 — Comment Avoir tout les Gampass" }
 ];
-const YT_STORAGE_KEY = "vaz_zr_yt_library_v1";
 const PLAYLIST_URL = "https://youtube.com/playlist?list=PLcEX-7_OMIPT4ZIcX83AvLfgzDsxNLJQ6&si=MH7V4m53dehfx8Eh";
 
-let VIDEOS = loadVideosLibrary();
-let activeVideoIndex = 0;
-let editingVideoIndex = -1;
+const DEFAULT_PLAYLISTS = [
+  {
+    title: "Playliste complète Zone Rouge",
+    meta: "Playlist · Zone Rouge",
+    countLabel: "8 vidéos",
+    thumb: "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg",
+    url: PLAYLIST_URL
+  }
+];
+
+let playlistsData = DEFAULT_PLAYLISTS.map(p => ({ ...p }));
+let playlistsExpanded = true;
 
 const LUA_TUTO = `# ===== SCRIPTS LUA, INJECTION DLL & CHEATS =====\n\n## 1. COMMENT FONCTIONNE UN SCRIPT LUA\n\nUn script Lua est un fichier texte (.lua) exécuté par un interpréteur Lua\nintégré au jeu. Il ne touche PAS directement à la mémoire du jeu : il utilise\nune API exposée par le moteur.\n\nExemple basique :\n  local player = game.Players.LocalPlayer\n  local character = player.Character\n  local humanoid = character:FindFirstChild("Humanoid")\n  humanoid.Health = 0\n\n## 2. INJECTION DLL (C++ / Windows)\n\nL'injection DLL consiste à forcer un processus cible à charger une DLL.\nÉtapes : OpenProcess -> VirtualAllocEx -> WriteProcessMemory -> CreateRemoteThread (LoadLibraryA).\n\n# ===== FIN TUTORIEL LUA & CHEATS =====`;
 
@@ -601,115 +550,29 @@ const CARDS = [
   { icon: "🌐", name: "Outils Web & APIs", desc: "Outils d'analyse web et interfaces API pour le développement de scripts de reverse engineering.", tags: ["API", "Web", "JSON"], links: [{ label: "API Reference", url: "https://developer.mozilla.org/fr/" }], tutorial: `# ===== OUTILS WEB & APIS =====\nfetch('https://api.example.com/status')\n# ===== FIN =====` }
 ];
 
-function loadVideosLibrary() {
-  try {
-    const raw = localStorage.getItem(YT_STORAGE_KEY);
-    if (!raw) return DEFAULT_VIDEOS.map(v => ({ ...v }));
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length) {
-      return parsed.filter(v => v && v.id && v.title).map(v => ({ id: String(v.id), title: String(v.title) }));
-    }
-  } catch (e) {}
-  return DEFAULT_VIDEOS.map(v => ({ ...v }));
-}
+function renderPlaylistsSection() {
+  const grid = document.getElementById("ytPlaylistsGrid");
+  const icon = document.getElementById("playlistsToggleIcon");
+  if (!grid) return;
+  icon.textContent = playlistsExpanded ? "▼" : "▶";
+  grid.style.display = playlistsExpanded ? "grid" : "none";
+  grid.innerHTML = "";
 
-function saveVideosLibrary() {
-  try {
-    localStorage.setItem(YT_STORAGE_KEY, JSON.stringify(VIDEOS));
-  } catch (e) {}
-}
-
-function extractYouTubeId(input) {
-  const val = String(input || "").trim();
-  if (!val) return "";
-  if (/^[a-zA-Z0-9_-]{11}$/.test(val)) return val;
-  const patterns = [
-    /[?&]v=([a-zA-Z0-9_-]{11})/,
-    /youtu\.be\/([a-zA-Z0-9_-]{11})/,
-    /youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/,
-    /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/
-  ];
-  for (const re of patterns) {
-    const m = val.match(re);
-    if (m && m[1]) return m[1];
-  }
-  return "";
-}
-
-function selectVideo(index) {
-  if (!VIDEOS.length) return;
-  activeVideoIndex = Math.max(0, Math.min(index, VIDEOS.length - 1));
-  const vid = VIDEOS[activeVideoIndex];
-  document.getElementById("ytPlayer").src = `https://www.youtube.com/embed/${vid.id}`;
-  document.getElementById("ytCurrentLabel").textContent = `Vidéo active : ${vid.title}`;
-  document.getElementById("ytWatchExternal").href = `https://www.youtube.com/watch?v=${vid.id}`;
-  document.querySelectorAll(".video-thumb").forEach((t, i) => {
-    t.classList.toggle("active", i === activeVideoIndex);
-  });
-}
-
-function renderLibraryList() {
-  const listEl = document.getElementById("ytLibraryList");
-  if (!listEl) return;
-  listEl.innerHTML = "";
-
-  VIDEOS.forEach((vid, idx) => {
-    const row = document.createElement("div");
-    row.className = "yt-lib-item";
-
-    const titleBtn = document.createElement("span");
-    titleBtn.className = "yt-lib-item-title";
-    titleBtn.textContent = `${idx + 1}. ${vid.title}`;
-    titleBtn.title = `Lire : ${vid.title}`;
-    titleBtn.addEventListener("click", () => selectVideo(idx));
-
-    const actions = document.createElement("div");
-    actions.className = "yt-lib-item-actions";
-
-    const editBtn = document.createElement("button");
-    editBtn.type = "button";
-    editBtn.className = "yt-mini-btn";
-    editBtn.style.padding = "4px 7px";
-    editBtn.textContent = "✏️";
-    editBtn.title = "Modifier le nom ou le lien";
-    editBtn.addEventListener("click", () => {
-      editingVideoIndex = idx;
-      document.getElementById("ytVideoNameInput").value = vid.title;
-      document.getElementById("ytVideoUrlInput").value = `https://www.youtube.com/watch?v=${vid.id}`;
-      document.getElementById("btnSaveYtVideo").textContent = "💾 Valider";
-    });
-
-    const delBtn = document.createElement("button");
-    delBtn.type = "button";
-    delBtn.className = "yt-mini-btn danger";
-    delBtn.style.padding = "4px 7px";
-    delBtn.textContent = "✕";
-    delBtn.title = "Supprimer cette vidéo";
-    delBtn.addEventListener("click", () => {
-      if (VIDEOS.length <= 1) return;
-      VIDEOS.splice(idx, 1);
-      if (editingVideoIndex === idx) {
-        editingVideoIndex = -1;
-        document.getElementById("ytVideoNameInput").value = "";
-        document.getElementById("ytVideoUrlInput").value = "";
-        document.getElementById("btnSaveYtVideo").textContent = "➕ Ajouter";
-      } else if (editingVideoIndex > idx) {
-        editingVideoIndex--;
-      }
-      if (activeVideoIndex >= VIDEOS.length) {
-        activeVideoIndex = VIDEOS.length - 1;
-      }
-      saveVideosLibrary();
-      renderPlaylist();
-      renderLibraryList();
-      selectVideo(activeVideoIndex);
-    });
-
-    actions.appendChild(editBtn);
-    actions.appendChild(delBtn);
-    row.appendChild(titleBtn);
-    row.appendChild(actions);
-    listEl.appendChild(row);
+  playlistsData.forEach(pl => {
+    const card = document.createElement("a");
+    card.className = "yt-pl-card";
+    card.href = pl.url || PLAYLIST_URL;
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
+    card.innerHTML = `
+      <div class="yt-pl-thumb">
+        <img src="${pl.thumb || "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg"}" alt="${pl.title}">
+        <span class="yt-pl-count">${pl.countLabel || "Playlist"}</span>
+      </div>
+      <div class="yt-pl-title">${pl.title}</div>
+      <div class="yt-pl-meta">${pl.meta || "Playlist"}<br>Afficher la playlist complète</div>
+    `;
+    grid.appendChild(card);
   });
 }
 
@@ -776,12 +639,15 @@ function showDetail(item) {
 
 function mapModItem(mod) {
   const pub = mod.publication || {};
+  const extraLinks = Array.isArray(pub.liens) && pub.liens.length
+    ? pub.liens.map(l => ({ label: l.label || "Télécharger / Ouvrir", url: l.url, type: "mega" }))
+    : (pub.lien ? [{ label: "Télécharger / Ouvrir", url: pub.lien, type: "mega" }] : []);
   return {
     icon: "⚡",
     name: pub.titre || mod.jeu || mod.id || "Nouvelle entrée",
     desc: mod.explication || "",
     tags: [mod.categorie, mod.sous_categorie, mod.jeu, pub.type].filter(Boolean),
-    links: pub.lien ? [{ label: "Ouvrir la ressource", url: pub.lien, type: "mega" }] : [],
+    links: extraLinks,
     tutorial: [pub.date_ajout ? "# Date : " + pub.date_ajout : "", mod.wiki || ""].filter(Boolean).join("\n\n")
   };
 }
@@ -792,6 +658,16 @@ async function loadRemoteMods() {
     const res = await fetch("data/mods.json?t=" + Date.now());
     if (!res.ok) return;
     const data = await res.json();
+    if (!Array.isArray(data) && Array.isArray(data.playlists_zone_rouge) && data.playlists_zone_rouge.length) {
+      playlistsData = data.playlists_zone_rouge.map(p => ({
+        title: p.title || "Playliste Zone Rouge",
+        meta: p.meta || "Playlist",
+        countLabel: p.countLabel || "Playlist",
+        thumb: p.thumb || "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg",
+        url: p.url || PLAYLIST_URL
+      }));
+      renderPlaylistsSection();
+    }
     const arr = Array.isArray(data) ? data : (data.mods || []);
     const matched = arr.filter(m => /lua|cheat|mod|script|ios|rayan/i.test(`${m.categorie || ""} ${m.sous_categorie || ""}`));
     renderCards((matched.length ? matched : arr).map(mapModItem));
@@ -803,9 +679,13 @@ function renderPlaylist() {
   playlistContainer.innerHTML = "";
   VIDEOS.forEach((vid, index) => {
     const thumb = document.createElement("div");
-    thumb.className = "video-thumb" + (index === activeVideoIndex ? " active" : "");
+    thumb.className = "video-thumb" + (index === 0 ? " active" : "");
     thumb.innerHTML = `<span class="thumb-num">${index + 1}</span><span>${vid.title}</span>`;
-    thumb.addEventListener("click", () => selectVideo(index));
+    thumb.addEventListener("click", () => {
+      document.getElementById("ytPlayer").src = `https://www.youtube.com/embed/${vid.id}`;
+      document.querySelectorAll(".video-thumb").forEach(t => t.classList.remove("active"));
+      thumb.classList.add("active");
+    });
     playlistContainer.appendChild(thumb);
   });
 
@@ -818,55 +698,9 @@ function renderPlaylist() {
   playlistContainer.appendChild(playlistLink);
 }
 
-document.getElementById("tabPlayer")?.addEventListener("click", () => {
-  document.getElementById("tabPlayer").classList.add("active");
-  document.getElementById("tabLibrary").classList.remove("active");
-  document.getElementById("ytLibraryPanel").style.display = "none";
-});
-
-document.getElementById("tabLibrary")?.addEventListener("click", () => {
-  document.getElementById("tabLibrary").classList.add("active");
-  document.getElementById("tabPlayer").classList.remove("active");
-  document.getElementById("ytLibraryPanel").style.display = "flex";
-  renderLibraryList();
-});
-
-document.getElementById("btnSaveYtVideo")?.addEventListener("click", () => {
-  const nameInput = document.getElementById("ytVideoNameInput");
-  const urlInput = document.getElementById("ytVideoUrlInput");
-  const title = nameInput.value.trim();
-  const vidId = extractYouTubeId(urlInput.value);
-  if (!title || !vidId) return;
-
-  if (editingVideoIndex >= 0 && VIDEOS[editingVideoIndex]) {
-    VIDEOS[editingVideoIndex] = { id: vidId, title };
-    activeVideoIndex = editingVideoIndex;
-    editingVideoIndex = -1;
-    document.getElementById("btnSaveYtVideo").textContent = "➕ Ajouter";
-  } else {
-    VIDEOS.push({ id: vidId, title });
-    activeVideoIndex = VIDEOS.length - 1;
-  }
-
-  nameInput.value = "";
-  urlInput.value = "";
-  saveVideosLibrary();
-  renderPlaylist();
-  renderLibraryList();
-  selectVideo(activeVideoIndex);
-});
-
-document.getElementById("btnResetYtVideos")?.addEventListener("click", () => {
-  VIDEOS = DEFAULT_VIDEOS.map(v => ({ ...v }));
-  activeVideoIndex = 0;
-  editingVideoIndex = -1;
-  document.getElementById("ytVideoNameInput").value = "";
-  document.getElementById("ytVideoUrlInput").value = "";
-  document.getElementById("btnSaveYtVideo").textContent = "➕ Ajouter";
-  saveVideosLibrary();
-  renderPlaylist();
-  renderLibraryList();
-  selectVideo(0);
+document.getElementById("btnTogglePlaylists")?.addEventListener("click", () => {
+  playlistsExpanded = !playlistsExpanded;
+  renderPlaylistsSection();
 });
 
 document.querySelectorAll(".top-nav a, .sidebar a").forEach(a => {
@@ -887,8 +721,7 @@ document.getElementById("btnCollapseRight")?.addEventListener("click", () => {
 
 stripHtmlFromCurrentUrl();
 renderPlaylist();
-renderLibraryList();
-selectVideo(0);
+renderPlaylistsSection();
 loadRemoteMods();
 </script>
 </body>
