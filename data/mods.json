@@ -10,6 +10,45 @@
     "IDEs",
     "404"
   ],
+  "zone_rouge_videos": [
+    {
+      "name": "Vidéos Zone Rouge",
+      "videos": [
+        {
+          "title": "Vidéo 1 — Hack in Steal an Eggs",
+          "url": "https://www.youtube.com/watch?v=Lfk-ytwkcKo"
+        },
+        {
+          "title": "Vidéo 2 — Roblox Executor",
+          "url": "https://www.youtube.com/watch?v=QR4FyfHRHvE"
+        },
+        {
+          "title": "Vidéo 3 — Script Homlander roblox",
+          "url": "https://www.youtube.com/watch?v=G1_dpeWWJ1Y"
+        },
+        {
+          "title": "Vidéo 4 — Script Bloxfruit & Spawner",
+          "url": "https://www.youtube.com/watch?v=UkicTFsX_MU"
+        },
+        {
+          "title": "Vidéo 5 — Script Every Gampass",
+          "url": "https://www.youtube.com/watch?v=OjMOK8cqJO0"
+        },
+        {
+          "title": "Vidéo 6 — Script XVC Hub",
+          "url": "https://www.youtube.com/watch?v=lIkdXUO-uFQ"
+        },
+        {
+          "title": "Vidéo 7 — Script Fruit spawner & luck ",
+          "url": "https://www.youtube.com/watch?v=Mpwpx9AfyyE"
+        },
+        {
+          "title": "Vidéo 8 — Comment Avoir tout les Gampass",
+          "url": "https://www.youtube.com/watch?v=YksZQr836kc"
+        }
+      ]
+    }
+  ],
   "mods": [
     {
       "id": "jeux-recomp-pc-android-ios-linux--1566",
@@ -17,18 +56,23 @@
       "sous_categorie": "Site-Web",
       "jeu": "Tout type Jeux",
       "explication": "An1.com est une plateforme en ligne populaire et ancienne (domaine créé en 1998) spécialisée dans la distribution de jeux et d'applications Android, notamment des versions MOD (modifiées) offrant des fonctionnalités débloquées ou des ressources illimitées.",
-      "wiki": "https://search.brave.com/go/v1#AYKaGfNTQYgBawfbwAHBm7BAa4C0hliedXDIf8eLgKfMLP159eYBh8z9xTsngJaeTX-uBp8MIj9oOGlzmY732VO_Tu1fbxLchxR4DqCsBZc2YP0IUoata9wLtm2ePjhZcrgo175U7Sk8bfUTFVKppGCB4lzM0pXz8mSMbJDNuDa_cpJhqIWovZlrzbVeNY6wnZrBk7BKS8_vFQZ88cfJARk1bGAL",
+      "wiki": "Cherché ,trouvé un jeu choisisé une version puis installé le mods avec (argents,pieces,vitesses,..) infinie et Profité.",
       "tags": [
         "Mods & APK",
         "Site-Web",
         "Tout type Jeux",
-        "Apk",
-        "tools"
+        "Ressource ilimités"
       ],
       "publication": {
-        "titre": "Jeux Recomp (PC, Android, IOS,Linux..)",
-        "type": "Apk",
+        "titre": "Jeux Android (Mods)",
+        "type": "Site-Web",
         "lien": "https://an1.com/",
+        "liens": [
+          {
+            "label": "Ouvrir le Site Web",
+            "url": "https://an1.com/"
+          }
+        ],
         "date_ajout": "2026-11-26"
       }
     },
@@ -51,8 +95,14 @@
       ],
       "publication": {
         "titre": "Jeux Recomp (PC, Android, IOS,Linux..)",
-        "type": "Nintendo",
+        "type": "Pirate",
         "lien": "https://allrecomps.com/",
+        "liens": [
+          {
+            "label": "Télécharger / Ouvrir",
+            "url": "https://allrecomps.com/"
+          }
+        ],
         "date_ajout": "2026-11-22"
       }
     }
