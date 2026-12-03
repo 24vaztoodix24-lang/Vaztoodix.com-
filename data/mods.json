@@ -10,45 +10,105 @@
     "IDEs",
     "404"
   ],
-  "zone_rouge_videos": [
+  "category_descriptions": {
+    "Pirate": "Jeux Nitendo,playstation,ISO/PKG & NSP/XCI,packs"
+  },
+  "playlists_zone_rouge": [
     {
-      "name": "Vidéos Zone Rouge",
-      "videos": [
-        {
-          "title": "Vidéo 1 — Hack in Steal an Eggs",
-          "url": "https://www.youtube.com/watch?v=Lfk-ytwkcKo"
-        },
-        {
-          "title": "Vidéo 2 — Roblox Executor",
-          "url": "https://www.youtube.com/watch?v=QR4FyfHRHvE"
-        },
-        {
-          "title": "Vidéo 3 — Script Homlander roblox",
-          "url": "https://www.youtube.com/watch?v=G1_dpeWWJ1Y"
-        },
-        {
-          "title": "Vidéo 4 — Script Bloxfruit & Spawner",
-          "url": "https://www.youtube.com/watch?v=UkicTFsX_MU"
-        },
-        {
-          "title": "Vidéo 5 — Script Every Gampass",
-          "url": "https://www.youtube.com/watch?v=OjMOK8cqJO0"
-        },
-        {
-          "title": "Vidéo 6 — Script XVC Hub",
-          "url": "https://www.youtube.com/watch?v=lIkdXUO-uFQ"
-        },
-        {
-          "title": "Vidéo 7 — Script Fruit spawner & luck ",
-          "url": "https://www.youtube.com/watch?v=Mpwpx9AfyyE"
-        },
-        {
-          "title": "Vidéo 8 — Comment Avoir tout les Gampass",
-          "url": "https://www.youtube.com/watch?v=YksZQr836kc"
-        }
-      ]
+      "title": "Playliste complète Zone Rouge",
+      "meta": "Playlist · Zone Rouge",
+      "countLabel": "8 vidéos",
+      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg",
+      "url": "https://youtube.com/playlist?list=PLcEX-7_OMIPT4ZIcX83AvLfgzDsxNLJQ6&si=MH7V4m53dehfx8Eh"
     }
   ],
+  "builtin_overrides": {
+    "builtin-switch-mk8d": {
+      "categorie": "Pirate",
+      "sous_categorie": "Switch",
+      "jeu": "Mario Kart 8 Deluxe",
+      "explication": "Course arcade de Nintendo avec tous les DLC.",
+      "image": "https://github.com/Gtx1080tids-lang/Use-Shots/blob/261e9e713350570df7f39f3ca2ad856ec234d782/MK8Deluxe-1920x1080-1.jpg",
+      "tags": [
+        "Pirate",
+        "Switch",
+        "Mario Kart 8 Deluxe",
+        "NSP",
+        "11.3 GB",
+        "v4.0.1"
+      ],
+      "wiki": "# ===== MARIO KART 8 DELUXE =====\nBase + Booster Course Pass\n# ===== FIN =====",
+      "publication": {
+        "titre": "Mario Kart 8 Deluxe",
+        "type": "NSP",
+        "lien": "https://share.zip/file/23bb958c-5caf-45e4-bfc5-59cb801479ce",
+        "liens": [
+          {
+            "label": "Dossier Share.zip— Switch",
+            "url": "https://share.zip/file/23bb958c-5caf-45e4-bfc5-59cb801479ce"
+          }
+        ],
+        "image": "https://github.com/Gtx1080tids-lang/Use-Shots/blob/261e9e713350570df7f39f3ca2ad856ec234d782/MK8Deluxe-1920x1080-1.jpg",
+        "date_ajout": "builtin"
+      }
+    },
+    "builtin-switch-pokemon-za": {
+      "categorie": "Pirate",
+      "sous_categorie": "Switch",
+      "jeu": "Pokémon Legends: Z-A",
+      "explication": "RPG d'action de Game Freak sur Switch. NSP + DLCs.",
+      "image": "https://github.com/Gtx1080tids-lang/Use-Shots/blob/main/news_pokemon_za_bnr.jpg",
+      "tags": [
+        "Pirate",
+        "Switch",
+        "Pokémon Legends: Z-A",
+        "NSP"
+      ],
+      "wiki": "# ===== POKÉMON LEGENDS: Z-A =====\nFormat : NSP + Update + DLC\n# ===== FIN =====",
+      "publication": {
+        "titre": "Pokémon Legends: Z-A",
+        "type": "NSP",
+        "lien": "https://share.zip/file/ab6e3aaf-1f3b-4181-97a1-046f660ded03",
+        "liens": [
+          {
+            "label": "Dossier Mega — Switch",
+            "url": "https://share.zip/file/ab6e3aaf-1f3b-4181-97a1-046f660ded03"
+          }
+        ],
+        "image": "https://github.com/Gtx1080tids-lang/Use-Shots/blob/main/news_pokemon_za_bnr.jpg",
+        "date_ajout": "builtin"
+      }
+    },
+    "builtin-switch-botw": {
+      "categorie": "Pirate",
+      "sous_categorie": "Switch",
+      "jeu": "Zelda: Breath of the Wild",
+      "explication": "Aventure open-world légendaire de Nintendo.",
+      "image": "https://github.com/Gtx1080tids-lang/Use-Shots/blob/main/theLegendOfZeldaBreathOfTheWild_E.png",
+      "tags": [
+        "Pirate",
+        "Switch",
+        "Zelda: Breath of the Wild",
+        "NSP",
+        "13.4 GB",
+        "v1.9.0"
+      ],
+      "wiki": "# ===== ZELDA: BREATH OF THE WILD =====\nNSP + Update + DLC\n# ===== FIN =====",
+      "publication": {
+        "titre": "Zelda: Breath of the Wild",
+        "type": "NSP",
+        "lien": "https://share.zip/file/c983a6b9-ed40-44bb-951a-e9c8e7ec1c81",
+        "liens": [
+          {
+            "label": "Dossier share.zip — Switch",
+            "url": "https://share.zip/file/c983a6b9-ed40-44bb-951a-e9c8e7ec1c81"
+          }
+        ],
+        "image": "https://github.com/Gtx1080tids-lang/Use-Shots/blob/main/theLegendOfZeldaBreathOfTheWild_E.png",
+        "date_ajout": "builtin"
+      }
+    }
+  },
   "mods": [
     {
       "id": "jeux-recomp-pc-android-ios-linux--1566",
