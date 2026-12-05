@@ -234,6 +234,8 @@
       "jeu": "Fortnite",
       "explication": "Battle royale d'Epic Games. Packs de modding sur Mega.",
       "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796495509074-495957.png",
+      "largeur_carte": 1,
+      "double_carte": false,
       "ouvrir_details": true,
       "tags": [
         "Pirate",
@@ -246,7 +248,7 @@
       "wiki": "Packs de modding hébergés sur Mega (plus de 1 Go).",
       "publication": {
         "titre": "Fortnite",
-        "type": "Mega",
+        "type": "Pirate",
         "lien": "https://mega.nz/folder/SsIkWbBR#6lRkIDCfleuqEzRMYQY2uA",
         "liens": [
           {
