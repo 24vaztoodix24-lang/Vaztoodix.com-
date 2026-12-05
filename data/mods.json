@@ -107,6 +107,126 @@
         "image": "https://github.com/Gtx1080tids-lang/Use-Shots/blob/main/theLegendOfZeldaBreathOfTheWild_E.png",
         "date_ajout": "builtin"
       }
+    },
+    "builtin-pirate-totk": {
+      "categorie": "Pirate",
+      "sous_categorie": "Switch",
+      "jeu": "Zelda: Tears of the Kingdom",
+      "explication": "Suite directe de BOTW, chef-d'œuvre de Nintendo.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796494423390-495949.jpg",
+      "ouvrir_details": true,
+      "tags": [
+        "Pirate",
+        "Switch",
+        "Zelda: Tears of the Kingdom",
+        "XCI",
+        "16.3 GB",
+        "v1.4.3"
+      ],
+      "wiki": "Fichier XCI. Taille : 16.3 GB. Version : v1.4.3.",
+      "publication": {
+        "titre": "Zelda: Tears of the Kingdom",
+        "type": "XCI",
+        "lien": "https://share.zip/file/ebbc1a8f-4a04-4d78-8ea4-48601eaea4ad",
+        "liens": [
+          {
+            "label": "Télécharger sur share.zip",
+            "url": "https://share.zip/file/ebbc1a8f-4a04-4d78-8ea4-48601eaea4ad"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796494423390-495949.jpg",
+        "date_ajout": "builtin"
+      }
+    },
+    "builtin-pirate-smo": {
+      "categorie": "Pirate",
+      "sous_categorie": "Switch",
+      "jeu": "Super Mario Odyssey",
+      "explication": "Plateforme 3D culte de Mario.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796494550617-495950.jpg",
+      "ouvrir_details": true,
+      "tags": [
+        "Pirate",
+        "Switch",
+        "Super Mario Odyssey",
+        "NSP",
+        "5.22 GB",
+        "v1.4.1"
+      ],
+      "wiki": "Fichier NSP. Taille : 5.22 GB. Version : v1.4.1.",
+      "publication": {
+        "titre": "Super Mario Odyssey",
+        "type": "NSP",
+        "lien": "https://share.zip/file/31cd75a0-f191-4e3e-a0fc-6330f0842afa",
+        "liens": [
+          {
+            "label": "Télécharger sur share.zip",
+            "url": "https://share.zip/file/31cd75a0-f191-4e3e-a0fc-6330f0842afa"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796494550617-495950.jpg",
+        "date_ajout": "builtin"
+      }
+    },
+    "builtin-pirate-ssbu": {
+      "categorie": "Pirate",
+      "sous_categorie": "Switch",
+      "jeu": "Super Smash Bros Ultimate",
+      "explication": "Jeu de combat crossover de Nintendo.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796494593842-495951.jpg",
+      "ouvrir_details": true,
+      "tags": [
+        "Pirate",
+        "Switch",
+        "Super Smash Bros Ultimate",
+        "NSP",
+        "17.3 GB",
+        "v13.0.5"
+      ],
+      "wiki": "Fichier NSP. Taille : 17.3 GB. Version : v13.0.5.",
+      "publication": {
+        "titre": "Super Smash Bros Ultimate",
+        "type": "NSP",
+        "lien": "https://share.zip/file/e3520718-d505-4e8d-9e13-eabbab4417db",
+        "liens": [
+          {
+            "label": "Télécharger sur share.zip",
+            "url": "https://share.zip/file/e3520718-d505-4e8d-9e13-eabbab4417db"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796494593842-495951.jpg",
+        "date_ajout": "builtin"
+      }
+    },
+    "builtin-pirate-scarlet": {
+      "categorie": "Pirate",
+      "sous_categorie": "Switch",
+      "jeu": "Pokémon Scarlet",
+      "explication": "Opus principal de la 9ᵉ génération Pokémon.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796494642167-495952.jpg",
+      "ouvrir_details": true,
+      "tags": [
+        "Pirate",
+        "Switch",
+        "Pokémon Scarlet",
+        "XCI",
+        "6.63 GB",
+        "v4.0.0"
+      ],
+      "wiki": "Fichier XCI. Taille : 6.63 GB. Version : v4.0.0.",
+      "publication": {
+        "titre": "Pokémon Scarlet",
+        "type": "XCI",
+        "lien": "https://share.zip/file/20855bdd-afa5-4380-9887-a8235d03758d",
+        "liens": [
+          {
+            "label": "Télécharger sur share.zip",
+            "url": "https://share.zip/file/20855bdd-afa5-4380-9887-a8235d03758d"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796494642167-495952.jpg",
+        "date_ajout": "builtin"
+      }
     }
   },
   "mods": [
