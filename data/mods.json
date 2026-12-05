@@ -268,6 +268,10 @@
       "sous_categorie": "Site-Web",
       "jeu": "Tout type Jeux",
       "explication": "An1.com est une plateforme en ligne populaire et ancienne (domaine créé en 1998) spécialisée dans la distribution de jeux et d'applications Android, notamment des versions MOD (modifiées) offrant des fonctionnalités débloquées ou des ressources illimitées.",
+      "image": "",
+      "largeur_carte": 1,
+      "double_carte": false,
+      "ouvrir_details": false,
       "wiki": "Cherché ,trouvé un jeu choisisé une version puis installé le mods avec (argents,pieces,vitesses,..) infinie et Profité.",
       "tags": [
         "Mods & APK",
@@ -277,7 +281,7 @@
       ],
       "publication": {
         "titre": "Jeux Android (Mods)",
-        "type": "Site-Web",
+        "type": "Mods & APK",
         "lien": "https://an1.com/",
         "liens": [
           {
@@ -285,6 +289,7 @@
             "url": "https://an1.com/"
           }
         ],
+        "image": "",
         "date_ajout": "2026-11-26"
       }
     },
