@@ -227,6 +227,36 @@
         "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796494642167-495952.jpg",
         "date_ajout": "builtin"
       }
+    },
+    "builtin-pirate-fn": {
+      "categorie": "Pirate",
+      "sous_categorie": "Packs",
+      "jeu": "Fortnite",
+      "explication": "Battle royale d'Epic Games. Packs de modding sur Mega.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796495509074-495957.png",
+      "ouvrir_details": true,
+      "tags": [
+        "Pirate",
+        "Packs",
+        "Fortnite",
+        "Mega",
+        "plus de 1 Go",
+        "UE"
+      ],
+      "wiki": "Packs de modding hébergés sur Mega (plus de 1 Go).",
+      "publication": {
+        "titre": "Fortnite",
+        "type": "Mega",
+        "lien": "https://mega.nz/folder/SsIkWbBR#6lRkIDCfleuqEzRMYQY2uA",
+        "liens": [
+          {
+            "label": "Accéder au dossier Mega",
+            "url": "https://mega.nz/folder/SsIkWbBR#6lRkIDCfleuqEzRMYQY2uA"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796495509074-495957.png",
+        "date_ajout": "builtin"
+      }
     }
   },
   "mods": [
