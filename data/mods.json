@@ -294,6 +294,10 @@
       "sous_categorie": "",
       "jeu": "Tout type Jeux",
       "explication": "AllRecomps est un catalogue indépendant et gratuit qui recense les ports natifs et recompilations de jeux classiques de console pour PC. Le site agit comme une bibliothèque indexée plutôt qu'un site de téléchargement direct, fournissant des fiches détaillées pour chacun des 149 projets (chiffres de 2026) listés.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796502144655-495974.png",
+      "largeur_carte": 1,
+      "double_carte": false,
+      "ouvrir_details": true,
       "wiki": "",
       "tags": [
         "Pirate",
@@ -315,6 +319,7 @@
             "url": "https://allrecomps.com/"
           }
         ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796502144655-495974.png",
         "date_ajout": "2026-11-22"
       }
     }
