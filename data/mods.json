@@ -373,6 +373,20 @@
         "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796502144655-495974.png",
         "date_ajout": "2026-11-22"
       }
+    },
+    {
+      "id": "ytimg-thumbnail",
+      "categorie": "Mods & APK",
+      "sous_categorie": "Images & Thumbnails",
+      "jeu": "Tout type Jeux",
+      "publication": {
+        "titre": "Thumbnail YouTube générique",
+        "lien": "https://i.ytimg.com/vi/",
+        "type": "Mod",
+        "date_ajout": "2026-12-06"
+      },
+      "explication": "L'URL fournie pointe vers le répertoire générique des miniatures YouTube (i.ytimg.com/vi/). Aucun identifiant de vidéo n'est présent, il est donc impossible de déterminer un jeu, un mod ou un projet spécifique. En l'absence d'information précise, l'entrée est classée sous la catégorie Mods & APK avec une sous‑catégorie dédiée aux images et thumbnails, et associée au jeu générique Tout type Jeux.",
+      "wiki": "i.ytimg.com est le domaine utilisé par YouTube pour héberger les images de prévisualisation (thumbnails) des vidéos. Le chemin /vi/ attend normalement un identifiant de vidéo suivi du nom du fichier (ex. /vi/VIDEO_ID/hqdefault.jpg). Sans identifiant, la requête renvoie une erreur 404. Aucun contenu modifiable n'est disponible, il s'agit uniquement d'un service d'hébergement d'images."
     }
   ]
 }
