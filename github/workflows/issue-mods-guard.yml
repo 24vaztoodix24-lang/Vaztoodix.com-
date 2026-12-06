@@ -12,40 +12,75 @@ on:
     paths:
       - "data/mods.json"
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   guard-issue:
     if: github.event_name == 'issues'
     runs-on: ubuntu-latest
     steps:
-      - name: Reject generic or incomplete mod issue
+      - name: Check issue and set block reason if invalid
+        id: check_issue
         env:
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
         run: |
           node -e '
+            const fs = require("fs");
             const title = process.env.ISSUE_TITLE || "";
             const body = process.env.ISSUE_BODY || "";
             const combined = `${title}\n${body}`;
 
-            // 1. Bloquer ytimg-thumbnail ou URL i.ytimg.com/vi/ sans ID vidéo (11 caractères)
             const hasBareYtimg = /https?:\/\/i\.ytimg\.com\/vi\/?(?!\S*[a-zA-Z0-9_-]{11})\b/i.test(combined);
             const hasBadId = /\bytimg-thumbnail\b/i.test(combined);
-
-            // 2. Exiger au moins une URL complète ou un nom de jeu/outil non générique
             const urls = combined.match(/https?:\/\/[^\s)\]>"]+/gi) || [];
             const hasValidUrl = urls.some(u => !/^https?:\/\/i\.ytimg\.com\/vi\/?$/i.test(u.trim()));
 
+            let reason = "";
             if (hasBareYtimg || hasBadId) {
-              console.error("Bloqué : URL générique i.ytimg.com/vi/ ou entrée ytimg-thumbnail détectée dans l\x27Issue.");
-              process.exit(1);
+              reason = "URL générique `i.ytimg.com/vi/` sans identifiant vidéo ou entrée `ytimg-thumbnail` détectée.";
+            } else if (!hasValidUrl && title.trim().length < 3) {
+              reason = "Aucun lien valide ni titre clair fourni pour l\x27ajout dans `data/mods.json`.";
             }
 
-            if (!hasValidUrl && title.trim().length < 3) {
-              console.error("Bloqué : Issue incomplète (aucun lien valide ni titre clair).");
+            const outFile = process.env.GITHUB_OUTPUT;
+            if (reason) {
+              fs.appendFileSync(outFile, `blocked=true\n`);
+              fs.appendFileSync(outFile, `reason=${JSON.stringify(reason)}\n`);
+              console.error("Bloqué :", reason);
               process.exit(1);
+            } else {
+              fs.appendFileSync(outFile, `blocked=false\n`);
+              console.log("Issue valide pour ajout dans data/mods.json.");
             }
+          '
 
-            console.log("Issue valide pour ajout dans data/mods.json.");
+      - name: Comment on blocked issue
+        if: failure() && steps.check_issue.outputs.blocked == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REASON_JSON: ${{ steps.check_issue.outputs.reason }}
+        run: |
+          node -e '
+            const { execFileSync } = require("child_process");
+            const reason = JSON.parse(process.env.REASON_JSON || "\"Entrée non valide.\"");
+            const comment = [
+              "⛔ **Ajout automatique bloqué pour `data/mods.json`**",
+              "",
+              `**Motif :** ${reason}`,
+              "",
+              "Merci de fournir un lien complet (ex. URL YouTube complète avec l\x27ID vidéo ou lien direct valide) et un titre précis avant de relancer l\x27ajout."
+            ].join("\n");
+
+            execFileSync("gh", [
+              "issue", "comment", process.env.ISSUE_NUMBER,
+              "--repo", process.env.REPO,
+              "--body", comment
+            ], { stdio: "inherit" });
           '
 
   validate-mods-json:
