@@ -1,6 +1,8 @@
-name: Guard data/mods.json
+name: Guard Issues & data/mods.json
 
 on:
+  issues:
+    types: [opened, edited, labeled]
   push:
     branches: [ main ]
     paths:
@@ -11,12 +13,48 @@ on:
       - "data/mods.json"
 
 jobs:
+  guard-issue:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reject generic or incomplete mod issue
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          node -e '
+            const title = process.env.ISSUE_TITLE || "";
+            const body = process.env.ISSUE_BODY || "";
+            const combined = `${title}\n${body}`;
+
+            // 1. Bloquer ytimg-thumbnail ou URL i.ytimg.com/vi/ sans ID vidéo (11 caractères)
+            const hasBareYtimg = /https?:\/\/i\.ytimg\.com\/vi\/?(?!\S*[a-zA-Z0-9_-]{11})\b/i.test(combined);
+            const hasBadId = /\bytimg-thumbnail\b/i.test(combined);
+
+            // 2. Exiger au moins une URL complète ou un nom de jeu/outil non générique
+            const urls = combined.match(/https?:\/\/[^\s)\]>"]+/gi) || [];
+            const hasValidUrl = urls.some(u => !/^https?:\/\/i\.ytimg\.com\/vi\/?$/i.test(u.trim()));
+
+            if (hasBareYtimg || hasBadId) {
+              console.error("Bloqué : URL générique i.ytimg.com/vi/ ou entrée ytimg-thumbnail détectée dans l\x27Issue.");
+              process.exit(1);
+            }
+
+            if (!hasValidUrl && title.trim().length < 3) {
+              console.error("Bloqué : Issue incomplète (aucun lien valide ni titre clair).");
+              process.exit(1);
+            }
+
+            console.log("Issue valide pour ajout dans data/mods.json.");
+          '
+
   validate-mods-json:
+    if: github.event_name != 'issues'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check for invalid generic entries in data/mods.json
+      - name: Check data/mods.json for generic entries
         run: |
           node -e '
             const fs = require("fs");
