@@ -15,11 +15,18 @@
   },
   "playlists_zone_rouge": [
     {
-      "title": "Playliste complète Zone Rouge",
+      "title": "Playliste complète Modding PC",
+      "url": "https://youtube.com/playlist?list=PLcEX-7_OMIPT4ZIcX83AvLfgzDsxNLJQ6&si=MH7V4m53dehfx8Eh",
       "meta": "Playlist · Zone Rouge",
       "countLabel": "8 vidéos",
-      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg",
-      "url": "https://youtube.com/playlist?list=PLcEX-7_OMIPT4ZIcX83AvLfgzDsxNLJQ6&si=MH7V4m53dehfx8Eh"
+      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg"
+    },
+    {
+      "title": "Playliste Complet (Script Roblox,executor..)",
+      "url": "https://youtube.com/playlist?list=PLfjtzrW4dUm0&si=IFaHGjrRK5iru1Ce",
+      "meta": "Playlist - Roblox Executor, Script,Rspy-Rsspy",
+      "countLabel": "8 vidéos",
+      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg"
     }
   ],
   "builtin_overrides": {
