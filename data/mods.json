@@ -375,18 +375,18 @@
       }
     },
     {
-      "id": "ytimg-thumbnail",
+      "id": "ytimg-mod-thumbnail",
       "categorie": "Mods & APK",
-      "sous_categorie": "Images & Thumbnails",
+      "sous_categorie": "Vidéos YouTube",
       "jeu": "Tout type Jeux",
       "publication": {
-        "titre": "Thumbnail YouTube générique",
+        "titre": "Thumbnail générique YouTube pour mod",
         "lien": "https://i.ytimg.com/vi/",
         "type": "Mod",
         "date_ajout": "2026-12-06"
       },
-      "explication": "L'URL fournie pointe vers le répertoire générique des miniatures YouTube (i.ytimg.com/vi/). Aucun identifiant de vidéo n'est présent, il est donc impossible de déterminer un jeu, un mod ou un projet spécifique. En l'absence d'information précise, l'entrée est classée sous la catégorie Mods & APK avec une sous‑catégorie dédiée aux images et thumbnails, et associée au jeu générique Tout type Jeux.",
-      "wiki": "i.ytimg.com est le domaine utilisé par YouTube pour héberger les images de prévisualisation (thumbnails) des vidéos. Le chemin /vi/ attend normalement un identifiant de vidéo suivi du nom du fichier (ex. /vi/VIDEO_ID/hqdefault.jpg). Sans identifiant, la requête renvoie une erreur 404. Aucun contenu modifiable n'est disponible, il s'agit uniquement d'un service d'hébergement d'images."
+      "explication": "L'URL fournie pointe vers le service de génération de miniatures de YouTube (i.ytimg.com/vi/). Aucun identifiant de vidéo n'est présent, ce qui entraîne une page 404. En l'absence d'information précise, on classe cette ressource dans la catégorie « Mods & APK », sous‑catégorie « Vidéos YouTube », et on l'associe au jeu générique « Tout type Jeux ». Elle est considérée comme une publication de type Mod, représentant une image de miniature potentielle pour une vidéo de modding.",
+      "wiki": "i.ytimg.com est le domaine utilisé par YouTube pour héberger les miniatures (thumbnails) des vidéos. L'URL typique est https://i.ytimg.com/vi/<VIDEO_ID>/hqdefault.jpg. Sans identifiant de vidéo, le service renvoie une erreur 404. Ce type de lien est souvent partagé dans les communautés de modding pour illustrer des vidéos de démonstration ou des tutoriels. La compatibilité dépend du lecteur vidéo utilisé et n'est pas liée à un jeu spécifique."
     }
   ]
 }
