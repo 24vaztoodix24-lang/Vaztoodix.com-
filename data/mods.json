@@ -15,7 +15,7 @@
   },
   "videos_zone_rouge": [
     {
-      "title": "Vidéo 1 — Crack and clone a ..",
+      "title": "Vidéo 1 — Crack and clone a Paid",
       "url": "https://youtu.be/Z7Rgk6bIgyI?is=z484mTbCGTC32rI3",
       "thumb": "https://i.ytimg.com/vi/Z7Rgk6bIgyI/hqdefault.jpg"
     },
@@ -48,10 +48,10 @@
   "playlists_zone_rouge": [
     {
       "title": "Playliste complète Modding PC",
+      "url": "https://youtube.com/playlist?list=PLcEX-7_OMIPT4ZIcX83AvLfgzDsxNLJQ6&si=MH7V4m53dehfx8Eh",
       "meta": "Playlist · Zone Rouge",
       "countLabel": "8 vidéos",
-      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg",
-      "url": "https://youtube.com/playlist?list=PLcEX-7_OMIPT4ZIcX83AvLfgzDsxNLJQ6&si=MH7V4m53dehfx8Eh"
+      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg"
     },
     {
       "title": "Playliste Complet (Script Roblox,executor..)",
@@ -348,7 +348,7 @@
       "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796502144655-495974.png",
       "largeur_carte": 1,
       "double_carte": false,
-      "ouvrir_details": true,
+      "ouvrir_details": false,
       "wiki": "",
       "tags": [
         "Pirate",
