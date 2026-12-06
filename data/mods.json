@@ -373,20 +373,6 @@
         "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796502144655-495974.png",
         "date_ajout": "2026-11-22"
       }
-    },
-    {
-      "id": "ytimg-mod-thumbnail",
-      "categorie": "Mods & APK",
-      "sous_categorie": "Vidéos YouTube",
-      "jeu": "Tout type Jeux",
-      "publication": {
-        "titre": "Thumbnail générique YouTube pour mod",
-        "lien": "https://i.ytimg.com/vi/",
-        "type": "Mod",
-        "date_ajout": "2026-12-06"
-      },
-      "explication": "L'URL fournie pointe vers le service de génération de miniatures de YouTube (i.ytimg.com/vi/). Aucun identifiant de vidéo n'est présent, ce qui entraîne une page 404. En l'absence d'information précise, on classe cette ressource dans la catégorie « Mods & APK », sous‑catégorie « Vidéos YouTube », et on l'associe au jeu générique « Tout type Jeux ». Elle est considérée comme une publication de type Mod, représentant une image de miniature potentielle pour une vidéo de modding.",
-      "wiki": "i.ytimg.com est le domaine utilisé par YouTube pour héberger les miniatures (thumbnails) des vidéos. L'URL typique est https://i.ytimg.com/vi/<VIDEO_ID>/hqdefault.jpg. Sans identifiant de vidéo, le service renvoie une erreur 404. Ce type de lien est souvent partagé dans les communautés de modding pour illustrer des vidéos de démonstration ou des tutoriels. La compatibilité dépend du lecteur vidéo utilisé et n'est pas liée à un jeu spécifique."
     }
   ]
 }
