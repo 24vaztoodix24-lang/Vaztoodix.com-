@@ -15,31 +15,37 @@
   },
   "videos_zone_rouge": [
     {
+      "id": "Z7Rgk6bIgyI",
       "title": "Vidéo 1 — Crack and clone a Paid",
       "url": "https://youtu.be/Z7Rgk6bIgyI?is=z484mTbCGTC32rI3",
       "thumb": "https://i.ytimg.com/vi/Z7Rgk6bIgyI/hqdefault.jpg"
     },
     {
+      "id": "",
       "title": "Vidéo 2 — Roblox Executor",
       "url": "",
-      "thumb": ""
+      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg"
     },
     {
+      "id": "",
       "title": "Vidéo 3 — Script Homland",
       "url": "",
-      "thumb": ""
+      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg"
     },
     {
+      "id": "",
       "title": "Vidéo 4 — Script Bloxfruit",
       "url": "",
-      "thumb": ""
+      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg"
     },
     {
+      "id": "",
       "title": "Vidéo 5 — Script Every Ga",
       "url": "",
-      "thumb": ""
+      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg"
     },
     {
+      "id": "3T_X1WnxUxA",
       "title": "Vidéo 6 — Éliminer les virus",
       "url": "https://youtu.be/3T_X1WnxUxA?is=Z5Lih4QMGjtMa_jg",
       "thumb": "https://i.ytimg.com/vi/3T_X1WnxUxA/hqdefault.jpg"
@@ -48,10 +54,10 @@
   "playlists_zone_rouge": [
     {
       "title": "Playliste complète Modding PC",
-      "url": "https://youtube.com/playlist?list=PLcEX-7_OMIPT4ZIcX83AvLfgzDsxNLJQ6&si=MH7V4m53dehfx8Eh",
       "meta": "Playlist · Zone Rouge",
       "countLabel": "8 vidéos",
-      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg"
+      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg",
+      "url": "https://youtube.com/playlist?list=PLcEX-7_OMIPT4ZIcX83AvLfgzDsxNLJQ6&si=MH7V4m53dehfx8Eh"
     },
     {
       "title": "Playliste Complet (Script Roblox,executor..)",
@@ -62,10 +68,10 @@
     },
     {
       "title": "Playlist Complète Cheat Fortnite PC,PS4",
-      "url": "https://youtube.com/playlist?list=PLF6lhoOoXf3Y&si=3MJi_Em3-MlehUK3",
       "meta": "Playlist - (Cheat,Menu..)",
       "countLabel": "7 Videos",
-      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg"
+      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg",
+      "url": "https://youtube.com/playlist?list=PLF6lhoOoXf3Y&si=3MJi_Em3-MlehUK3"
     }
   ],
   "builtin_overrides": {
