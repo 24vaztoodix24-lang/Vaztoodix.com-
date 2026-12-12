@@ -1,0 +1,386 @@
+name: Vaztoodix Unified Issue & Repo Workflow
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+  push:
+    branches: [ main ]
+    paths:
+      - "mods.json"
+      - "data/mods.json"
+      - "manifest.json"
+      - "*.html"
+  pull_request:
+    branches: [ main ]
+    paths:
+      - "mods.json"
+      - "data/mods.json"
+      - "manifest.json"
+      - "*.html"
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  guard-and-route:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.route.outputs.mode }}
+    steps:
+      - name: Vérifier la validité de l'issue et déterminer le mode
+        id: route
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_LABELS: ${{ toJson(github.event.issue.labels.*.name) }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const title = process.env.ISSUE_TITLE || "";
+            const body = process.env.ISSUE_BODY || "";
+            const labels = JSON.parse(process.env.ISSUE_LABELS || "[]").map(s => String(s).toLowerCase());
+            const combined = `${title}\n${body}`;
+
+            const hasBareYtimg = /https?:\/\/i\.ytimg\.com\/vi\/?(?!\S*[a-zA-Z0-9_-]{11})\b/i.test(combined);
+            const hasBadId = /\bytimg-thumbnail\b/i.test(combined);
+
+            let reason = "";
+            if (hasBareYtimg || hasBadId) {
+              reason = "URL générique `i.ytimg.com/vi/` sans ID vidéo ou `ytimg-thumbnail` détecté.";
+            } else if (title.trim().length < 3 && body.trim().length < 5) {
+              reason = "Titre ou description de l\x27issue trop court.";
+            }
+
+            const out = process.env.GITHUB_OUTPUT;
+            if (reason) {
+              fs.appendFileSync(out, "mode=blocked\n");
+              fs.appendFileSync(out, `reason=${JSON.stringify(reason)}\n`);
+              console.error("Bloqué :", reason);
+              process.exit(1);
+            }
+
+            let mode = "none";
+            if (labels.includes("html-edit") || /^\[html\]/i.test(title.trim())) {
+              mode = "html";
+            } else if (labels.includes("mod-add") || /^\[mod\]/i.test(title.trim())) {
+              mode = "mod";
+            }
+
+            fs.appendFileSync(out, `mode=${mode}\n`);
+            console.log("Mode détecté :", mode);
+          '
+
+      - name: Commenter si l'issue est bloquée
+        if: failure() && steps.route.outputs.mode == 'blocked'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REASON_JSON: ${{ steps.route.outputs.reason }}
+        run: |
+          node -e '
+            const { execFileSync } = require("child_process");
+            const reason = JSON.parse(process.env.REASON_JSON || "\"Entrée invalide.\"");
+            const body = [
+              "⛔ **Action bloquée par Vaztoodix Guard**",
+              "",
+              `**Motif :** ${reason}`,
+              "",
+              "Corrigez le lien (URL complète avec ID vidéo ou lien valide) et relancez l\x27issue."
+            ].join("\n");
+            execFileSync("gh", ["issue", "comment", process.env.ISSUE_NUMBER, "--repo", process.env.REPO, "--body", body], { stdio: "inherit" });
+          '
+
+  edit-html-direct:
+    needs: guard-and-route
+    if: github.event_name == 'issues' && needs.guard-and-route.outputs.mode == 'html'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout dépôt
+        uses: actions/checkout@v4
+
+      - name: Sélectionner les fichiers HTML ciblés
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python3 - << 'EOF'
+          import json, os, re
+
+          text = f"{os.environ.get('ISSUE_TITLE', '')}\n{os.environ.get('ISSUE_BODY', '')}"
+          all_html = sorted([f for f in os.listdir(".") if f.lower().endswith(".html") and os.path.isfile(f)])
+
+          if re.search(r"\b(tous|all)\s+les\s+\.html\b", text, re.I):
+              targets = all_html
+          else:
+              mentioned = re.findall(r"\b([a-zA-Z0-9_-]+\.html)\b", text)
+              targets = [m for m in mentioned if os.path.exists(m)]
+              if not targets and "index.html" in all_html:
+                  targets = ["index.html"]
+
+          payload = {}
+          for fn in targets[:6]:
+              with open(fn, "r", encoding="utf-8", errors="replace") as fp:
+                  payload[fn] = fp.read()[:20000]
+
+          with open("html_targets.json", "w", encoding="utf-8") as fp:
+              json.dump(payload, fp, ensure_ascii=False, indent=2)
+          print("Cibles HTML :", list(payload.keys()))
+          EOF
+
+      - name: Générer un patch ciblé (sans toucher à mods.json)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python3 - << 'EOF'
+          import json, os, urllib.request
+
+          with open("html_targets.json", "r", encoding="utf-8") as fp:
+              targets = json.load(fp)
+
+          prompt = f"""Modifie UNIQUEMENT les fichiers HTML demandés, sans toucher aux autres fichiers (pas de mods.json, pas de manifest.json) et sans réécrire les parties non concernées.
+
+          Réponds STRICTEMENT avec un JSON valide :
+          {{
+            "edits": [
+              {{
+                "file": "fichier.html",
+                "search": "extrait exact existant à remplacer (ou vide si insertion avant </body>)",
+                "replace": "nouvel extrait"
+              }}
+            ],
+            "summary": "résumé court"
+          }}
+
+          Issue : {os.environ.get("ISSUE_TITLE", "")}
+          Détails : {os.environ.get("ISSUE_BODY", "")}
+
+          Fichiers :
+          {json.dumps(targets, ensure_ascii=False)}
+          """
+
+          gemini_key = os.environ.get("GEMINI_API_KEY", "")
+          groq_key = os.environ.get("GROQ_API_KEY", "")
+
+          if gemini_key:
+              url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}"
+              body = json.dumps({
+                  "contents": [{"parts": [{"text": prompt}]}],
+                  "generationConfig": {"responseMimeType": "application/json"}
+              }).encode("utf-8")
+              req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+              with urllib.request.urlopen(req, timeout=60) as resp:
+                  raw = json.loads(resp.read().decode("utf-8"))["candidates"][0]["content"]["parts"][0]["text"]
+          elif groq_key:
+              url = "https://api.groq.com/openai/v1/chat/completions"
+              body = json.dumps({
+                  "model": "llama-3.3-70b-versatile",
+                  "response_format": {"type": "json_object"},
+                  "messages": [{"role": "user", "content": prompt}]
+              }).encode("utf-8")
+              req = urllib.request.Request(
+                  url,
+                  data=body,
+                  headers={"Content-Type": "application/json", "Authorization": f"Bearer {groq_key}"},
+                  method="POST"
+              )
+              with urllib.request.urlopen(req, timeout=60) as resp:
+                  raw = json.loads(resp.read().decode("utf-8"))["choices"][0]["message"]["content"]
+          else:
+              raise SystemExit("Aucune clé API (GEMINI_API_KEY ou GROQ_API_KEY) configurée.")
+
+          with open("gemini_edits.json", "w", encoding="utf-8") as fp:
+              fp.write(raw)
+          EOF
+
+      - name: Appliquer les remplacements exacts sur les HTML
+        run: |
+          python3 - << 'EOF'
+          import json, os
+
+          with open("gemini_edits.json", "r", encoding="utf-8") as fp:
+              plan = json.load(fp)
+
+          applied = 0
+          for edit in plan.get("edits", []):
+              fn = edit.get("file", "")
+              search = edit.get("search", "")
+              replace = edit.get("replace", "")
+              if not fn.lower().endswith(".html") or not os.path.exists(fn):
+                  continue
+              with open(fn, "r", encoding="utf-8", errors="replace") as fp:
+                  content = fp.read()
+              if search and search in content:
+                  content = content.replace(search, replace, 1)
+                  with open(fn, "w", encoding="utf-8") as fp:
+                      fp.write(content)
+                  applied += 1
+              elif not search and "</body>" in content:
+                  content = content.replace("</body>", f"{replace}\n</body>", 1)
+                  with open(fn, "w", encoding="utf-8") as fp:
+                      fp.write(content)
+                  applied += 1
+
+          if applied == 0:
+              raise SystemExit("Aucun bloc 'search' trouvé : aucune modification appliquée.")
+          print(f"{applied} modification(s) HTML appliquée(s).")
+          EOF
+
+      - name: Ouvrir une Pull Request avec les HTML modifiés
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          BRANCH="bot/html-issue-${ISSUE_NUMBER}-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add "*.html"
+          git commit -m "chore(html): patch from issue #${ISSUE_NUMBER}"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "[HTML Bot] Issue #${ISSUE_NUMBER}: ${ISSUE_TITLE}" \
+            --body "Patch ciblé appliqué sur les fichiers HTML demandés pour l'issue #${ISSUE_NUMBER}."
+
+  add-mod-entry:
+    needs: guard-and-route
+    if: github.event_name == 'issues' && needs.guard-and-route.outputs.mode == 'mod'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Exécuter process_link.py si présent, sinon ajouter proprement dans mods.json
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          if [ -f ".github/scripts/process_link.py" ]; then
+            python .github/scripts/process_link.py
+          else
+            python - << 'EOF'
+            import json, os, re, datetime
+
+            title = os.environ.get("ISSUE_TITLE", "").replace("[MOD]", "").strip()
+            body = os.environ.get("ISSUE_BODY", "").strip()
+            urls = re.findall(r"https?://[^\s)\]>\"']+", body)
+            link = urls[0] if urls else ""
+
+            target_file = "data/mods.json" if os.path.exists("data/mods.json") else "mods.json"
+            with open(target_file, "r", encoding="utf-8") as fp:
+                data = json.load(fp)
+
+            entry = {
+                "id": f"issue-{os.environ.get('GITHUB_RUN_ID', '0')}",
+                "categorie": "Mods & APK",
+                "sous_categorie": "",
+                "jeu": title or "Ressource",
+                "explication": body[:400] or title,
+                "image": "",
+                "largeur_carte": 1,
+                "double_carte": False,
+                "ouvrir_details": False,
+                "wiki": "",
+                "tags": ["Mods & APK"],
+                "publication": {
+                    "titre": title or "Nouvelle ressource",
+                    "type": "Mods & APK",
+                    "lien": link,
+                    "liens": [{"label": "Ouvrir le lien", "url": link}] if link else [],
+                    "image": "",
+                    "date_ajout": datetime.date.today().isoformat()
+                }
+            }
+
+            if isinstance(data, dict):
+                data.setdefault("mods", []).append(entry)
+            elif isinstance(data, list):
+                data.append(entry)
+
+            with open(target_file, "w", encoding="utf-8") as fp:
+                json.dump(data, fp, indent=2, ensure_ascii=False)
+            EOF
+          fi
+
+      - name: Commit et push mods.json / data/mods.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add mods.json data/mods.json 2>/dev/null || true
+          git diff --staged --quiet || git commit -m "chore(mods): add from issue #${{ github.event.issue.number }}"
+          git push
+
+      - name: Commenter et fermer l'issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: "✅ Ajouté automatiquement dans la liste des mods !"
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: "closed"
+            });
+
+  validate-repo-files:
+    if: github.event_name != 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout dépôt
+        uses: actions/checkout@v4
+
+      - name: Valider mods.json, data/mods.json et manifest.json
+        run: |
+          node -e '
+            const fs = require("fs");
+
+            if (fs.existsSync("manifest.json")) {
+              const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+              const plugins = Array.isArray(manifest.plugins) ? manifest.plugins : [];
+              for (const p of plugins) {
+                if (p.enabled && p.entry) {
+                  const cleanEntry = p.entry.replace(/^\.\//, "");
+                  if (!fs.existsSync(cleanEntry)) {
+                    console.warn("Attention : entrée plugin manquante :", cleanEntry);
+                  }
+                }
+              }
+            }
+
+            for (const file of ["mods.json", "data/mods.json"]) {
+              if (!fs.existsSync(file)) continue;
+              const data = JSON.parse(fs.readFileSync(file, "utf8"));
+              const list = Array.isArray(data) ? data : (data.mods || []);
+              const bad = list.filter(m => {
+                const lien = (m?.publication?.lien || "").trim();
+                const id = (m?.id || "").trim();
+                return id === "ytimg-thumbnail" || /^https?:\/\/i\.ytimg\.com\/vi\/?$/i.test(lien);
+              });
+              if (bad.length > 0) {
+                console.error("Entrée invalide dans", file, ":", bad.map(b => b.id));
+                process.exit(1);
+              }
+            }
+            console.log("Validation JSON terminée avec succès.");
+          '
