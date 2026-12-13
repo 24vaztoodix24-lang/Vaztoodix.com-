@@ -1,0 +1,68 @@
+name: Vaztoodix Python HTML Automation
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_files:
+        description: "Fichiers HTML ciblés (ex: index.html, ia.html ou 'tous les .html')"
+        required: false
+        default: "index.html, ia.html, ides.html, linux.html, lua-cheats.html, mods.html, 404.html"
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  run-python-script:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.issue.labels.*.name, 'html-edit') || startsWith(github.event.issue.title, '[HTML]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Exécuter le script Python d'automatisation HTML
+        env:
+          TARGET_FILES: ${{ github.event.inputs.target_files }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python .github/scripts/apply_html_automation.py
+
+      - name: Créer une Pull Request si des fichiers HTML ont changé
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          if git diff --quiet "*.html"; then
+            echo "Aucun changement HTML à publier."
+            exit 0
+          fi
+
+          BRANCH="bot/python-html-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add "*.html"
+          git commit -m "chore(html): run deterministic python automation"
+          git push -u origin "$BRANCH"
+
+          if [ -n "$ISSUE_NUMBER" ]; then
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "[Python Bot] Issue #${ISSUE_NUMBER}" \
+              --body "Exécution du script Python `.github/scripts/apply_html_automation.py` sans toucher à mods.json ni data/mods.json."
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "[Python Bot] Exécution manuelle HTML" \
+              --body "Exécution manuelle du script Python `.github/scripts/apply_html_automation.py`."
+          fi
