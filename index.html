@@ -363,7 +363,7 @@ function buildCardEl(item) {
   const imgSrc = normalizeGithubImageUrl(rawImg);
 
   const card = document.createElement("div");
-  card.className = "card" + (hasGithubImg ? " card-wide" : "");
+  const isW = (item?.largeur_carte === 2 || item?.largeur_carte === "2" || item?.double_carte === true); card.className = "card" + (isW ? " card-wide" : "");
 
   const shortDesc = hasGithubImg && (item.desc || "").length > 110
     ? item.desc.slice(0, 107).trim() + "..."
@@ -462,7 +462,7 @@ function mapModItem(mod) {
   };
 }
 
-async function loadRemoteMods() {
+async function /* loadRemoteMods désactivé */{
   renderCards([], {});
   try {
     const res = await fetch("data/mods.json?t=" + Date.now());
@@ -508,7 +508,69 @@ if (!KEEP_DETAILS_PANEL) {
 }
 syncDetailsPanelState();
 stripHtmlFromCurrentUrl();
-loadRemoteMods();
+/* loadRemoteMods désactivé */
 </script>
+
+<!-- VAZ_STUDIO_STRICT_1SLOT_START -->
+<script src="js/vaz-studio.js"></script>
+<script>
+(function () {
+  function isExplicitWide(item) {
+    if (!item || typeof item !== "object") return false;
+    const w = item.largeur_carte;
+    return w === 2 || w === "2" || item.double_carte === true;
+  }
+
+  if (!document.getElementById("vaz-strict-slot-fix")) {
+    const style = document.createElement("style");
+    style.id = "vaz-strict-slot-fix";
+    style.textContent = `
+      .cards-grid, [data-cards-grid] {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-flow: dense !important;
+        gap: 10px !important;
+      }
+      .cards-grid > .card, [data-cards-grid] > .card {
+        grid-column: span 1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+      }
+      .cards-grid > .card.card-wide, [data-cards-grid] > .card.card-wide {
+        grid-column: span 2 !important;
+      }
+      @media (max-width: 640px) {
+        .cards-grid, [data-cards-grid] { grid-template-columns: 1fr !important; }
+        .cards-grid > .card, .cards-grid > .card.card-wide,
+        [data-cards-grid] > .card, [data-cards-grid] > .card.card-wide {
+          grid-column: span 1 !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  if (window.VazStudio) {
+    window.VazStudio.resolveCardSpan = function (item) {
+      return isExplicitWide(item) ? 2 : 1;
+    };
+    if (typeof window.VazStudio.mountCommunityUI === "function") {
+      window.VazStudio.mountCommunityUI("Communauté");
+    }
+  }
+
+  // Masque l'affichage automatique/brut de data/mods.json sur les pages HTML
+  document.addEventListener("DOMContentLoaded", () => {
+    const dyn = document.getElementById("dynamicModsContainer");
+    if (dyn) {
+      dyn.innerHTML = "";
+      dyn.style.display = "none";
+    }
+  });
+})();
+</script>
+<!-- VAZ_STUDIO_STRICT_1SLOT_END -->
+
 </body>
 </html>
