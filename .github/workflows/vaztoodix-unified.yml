@@ -100,7 +100,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout dépôt
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Sélectionner les fichiers HTML ciblés
         env:
@@ -257,7 +257,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout dépôt
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Installer Python
         uses: actions/setup-python@v5
@@ -348,7 +348,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout dépôt
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Valider mods.json, data/mods.json et manifest.json
         run: |
