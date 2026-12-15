@@ -239,6 +239,7 @@ html, body {
     </div>
   </div>
   <div class="header-actions">
+    <button class="icon-btn" id="btnProfileHeader" title="Compte & Profil">👤</button>
     <button class="discord-icon-btn" id="btnDiscordHeader" title="Rejoindre le Discord">
       <svg viewBox="0 0 127.14 96.36"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>
     </button>
@@ -273,7 +274,7 @@ html, body {
   <section class="center-panel">
     <div class="panel-header">
       <h2 class="gold-text">🏠 Portail Vaztoodix RE Studio</h2>
-      <p>Accès rapide à toutes les rubriques, cartes et ajouts automatiques.</p>
+      <p>Accès rapide à toutes les rubriques, cartes et ajouts de la communauté.</p>
     </div>
     <div class="panel-content" id="content"></div>
   </section>
@@ -296,9 +297,52 @@ html, body {
   </aside>
 </main>
 
+<div id="authModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:999;align-items:center;justify-content:center;padding:12px;">
+  <div style="width:100%;max-width:400px;background:#11111b;border:1px solid rgba(255,215,0,0.35);border-radius:12px;padding:16px;color:#e8e8f0;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong class="gold-text" id="authModalTitle">👤 Espace Compte & Communauté</strong>
+      <button class="icon-btn" id="btnCloseAuthModal" style="width:26px;height:26px;">✕</button>
+    </div>
+
+    <div id="authLoggedOutBox">
+      <p style="font-size:12px;color:#b0b0c0;margin-bottom:10px;">
+        Connecte-toi ou crée un compte pour publier et partager des cartes dans <strong>Communauté</strong>.
+      </p>
+      <input id="authEmail" type="email" placeholder="Adresse e-mail" style="width:100%;padding:8px 10px;margin-bottom:8px;border-radius:8px;border:1px solid rgba(255,215,0,0.25);background:#090910;color:#fff;">
+      <input id="authPassword" type="password" placeholder="Mot de passe (min. 8 caractères)" style="width:100%;padding:8px 10px;margin-bottom:10px;border-radius:8px;border:1px solid rgba(255,215,0,0.25);background:#090910;color:#fff;">
+      <div style="display:flex;gap:8px;">
+        <button id="btnSignIn" class="link-btn" style="margin-top:0;">Connexion</button>
+        <button id="btnSignUp" class="link-btn" style="margin-top:0;">Créer un compte</button>
+      </div>
+    </div>
+
+    <div id="authLoggedInBox" style="display:none;">
+      <p style="font-size:12px;margin-bottom:10px;">Connecté en tant que : <strong id="currentUserEmail" class="gold-text"></strong></p>
+      <hr style="border:none;border-top:1px solid rgba(255,215,0,0.15);margin:10px 0;">
+      <div class="section-label" style="margin-top:0;">➕ Publier une carte (Communauté)</div>
+      <input id="newCardTitle" type="text" maxlength="80" placeholder="Titre de la carte (3 à 80 car.)" style="width:100%;padding:8px 10px;margin-bottom:8px;border-radius:8px;border:1px solid rgba(255,215,0,0.25);background:#090910;color:#fff;">
+      <input id="newCardDesc" type="text" maxlength="240" placeholder="Description (5 à 240 car.)" style="width:100%;padding:8px 10px;margin-bottom:8px;border-radius:8px;border:1px solid rgba(255,215,0,0.25);background:#090910;color:#fff;">
+      <input id="newCardUrl" type="url" maxlength="300" placeholder="Lien https:// (optionnel)" style="width:100%;padding:8px 10px;margin-bottom:10px;border-radius:8px;border:1px solid rgba(255,215,0,0.25);background:#090910;color:#fff;">
+      <button id="btnPublishCard" class="link-btn" style="margin-top:0;">Publier dans Communauté</button>
+      <button id="btnSignOut" class="link-btn" style="background:rgba(255,80,80,0.12);border-color:rgba(255,80,80,0.4);color:#ff9b9b;">Se déconnecter</button>
+    </div>
+
+    <div id="authFeedback" style="font-size:11px;color:#ffd700;margin-top:10px;min-height:16px;"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// true = garde le panneau Détails ouvert par défaut | false = le démarre réduit
 const KEEP_DETAILS_PANEL = true;
+const SUPABASE_URL = "https://xoxxpxjhiqesxhwrudii.supabase.co";
+const SUPABASE_KEY = "sb_publishable_iChK6_lLE7rB2gU6rUPiuQ_XxaeyZdo";
+
+const sbClient = (window.supabase && SUPABASE_URL.startsWith("https://"))
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
+
+let currentUser = null;
+let communityCards = [];
 
 const CARDS = [
   { id:"builtin-index-mods", icon:"🟣", name:"Mods & APK", desc:"Modification de paquets APK, smali, signatures et exécutables Windows.", image:"", tags:["APK","Smali","EXE"], href:"mods.html", tutorial:"Ouvre la section Mods & APK pour accéder aux outils et tutoriels." },
@@ -311,8 +355,27 @@ const CARDS = [
   { id:"builtin-index-ides", icon:"💻", name:"IDEs", desc:"Claude Code, VS Code et Cursor pour le développement.", image:"", tags:["Claude Code","VS Code","Cursor"], href:"ides.html", tutorial:"Ouvre la rubrique IDEs pour les éditeurs recommandés." }
 ];
 
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&")
+    .replace(/</g, "<")
+    .replace(/>/g, ">")
+    .replace(/"/g, """)
+    .replace(/'/g, "'");
+}
+
+function isSafeHttpUrl(raw) {
+  if (!raw) return "";
+  try {
+    const u = new URL(String(raw).trim());
+    return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+  } catch {
+    return "";
+  }
+}
+
 function normalizeGithubImageUrl(url) {
-  const clean = (url || "").trim();
+  const clean = isSafeHttpUrl(url);
   if (!clean) return "";
   const blobMatch = clean.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/i);
   if (blobMatch) {
@@ -328,27 +391,6 @@ function isGithubImageLink(url) {
     /\.(png|jpe?g|gif|webp|bmp|svg)(\?.*)?$/i.test(clean);
 }
 
-function applyBuiltinOverrides(baseItems, overridesObj) {
-  if (!overridesObj || typeof overridesObj !== "object") return baseItems;
-  return baseItems.map(item => {
-    const ov = overridesObj[item.id] || overridesObj[item.name];
-    if (!ov) return item;
-    const pub = ov.publication || {};
-    const extraLinks = Array.isArray(pub.liens) && pub.liens.length
-      ? pub.liens.map(l => ({ label: l.label || "Ouvrir la ressource", url: l.url }))
-      : (pub.lien ? [{ label: "Ouvrir la ressource", url: pub.lien }] : item.links);
-    return {
-      ...item,
-      name: pub.titre || ov.jeu || item.name,
-      desc: ov.explication ?? item.desc,
-      image: pub.image || ov.image || item.image || "",
-      tags: Array.isArray(ov.tags) && ov.tags.length ? ov.tags : item.tags,
-      tutorial: ov.wiki ?? item.tutorial,
-      links: extraLinks
-    };
-  });
-}
-
 function stripHtmlFromCurrentUrl() {
   if (/\.html$/i.test(window.location.pathname)) {
     const clean = new URL(window.location.href);
@@ -361,30 +403,34 @@ function buildCardEl(item) {
   const rawImg = item.image || "";
   const hasGithubImg = isGithubImageLink(rawImg);
   const imgSrc = normalizeGithubImageUrl(rawImg);
+  const safeName = escapeHtml(item.name);
+  const safeIcon = escapeHtml(item.icon || "📌");
 
   const card = document.createElement("div");
   const isW = (item?.largeur_carte === 2 || item?.largeur_carte === "2" || item?.double_carte === true);
   card.className = "card" + (isW ? " card-wide" : "");
 
-  const shortDesc = hasGithubImg && (item.desc || "").length > 110
+  const rawDesc = hasGithubImg && (item.desc || "").length > 110
     ? item.desc.slice(0, 107).trim() + "..."
     : (item.desc || "");
+  const safeDesc = escapeHtml(rawDesc);
 
   const imgHtml = imgSrc
-    ? `<img src="${imgSrc}" alt="${item.name}" style="width:100%;height:${hasGithubImg ? "155px" : "105px"};object-fit:cover;border-radius:7px;margin-bottom:8px;border:1px solid rgba(255,215,0,0.2);display:block;">`
+    ? `<img src="${escapeHtml(imgSrc)}" alt="${safeName}" style="width:100%;height:${hasGithubImg ? "155px" : "105px"};object-fit:cover;border-radius:7px;margin-bottom:8px;border:1px solid rgba(255,215,0,0.2);display:block;">`
     : "";
 
-  const directLinkHtml = hasGithubImg && item.links?.[0]?.url
-    ? `<div style="margin-top:8px;"><a href="${item.links[0].url}" target="_blank" rel="noopener noreferrer" class="meta-tag" style="text-decoration:none;">Ouvrir ↗</a></div>`
+  const firstSafeLink = isSafeHttpUrl(item.links?.[0]?.url);
+  const directLinkHtml = hasGithubImg && firstSafeLink
+    ? `<div style="margin-top:8px;"><a href="${escapeHtml(firstSafeLink)}" target="_blank" rel="noopener noreferrer" class="meta-tag" style="text-decoration:none;">Ouvrir ↗</a></div>`
     : "";
 
   card.innerHTML = `
     <div>
       ${imgHtml}
-      <div class="card-title"><span>${item.icon}</span><span class="gold-text">${item.name}</span></div>
-      <div class="card-desc">${shortDesc}</div>
+      <div class="card-title"><span>${safeIcon}</span><span class="gold-text">${safeName}</span></div>
+      <div class="card-desc">${safeDesc}</div>
     </div>
-    <div class="detail-meta" style="margin-top:8px;">${(item.tags || []).slice(0,3).map(t => `<span class="meta-tag">${t}</span>`).join("")}</div>
+    <div class="detail-meta" style="margin-top:8px;">${(item.tags || []).slice(0,3).map(t => `<span class="meta-tag">${escapeHtml(t)}</span>`).join("")}</div>
     ${directLinkHtml}
   `;
   card.onclick = (e) => {
@@ -394,28 +440,29 @@ function buildCardEl(item) {
   return card;
 }
 
-function renderCards(remoteItems = [], overridesObj = {}) {
+function renderCards(remoteItems = []) {
   const container = document.getElementById("content");
   if (!container) return;
   container.innerHTML = "";
+
   if (remoteItems.length) {
     const lbl = document.createElement("div");
     lbl.className = "section-label";
-    lbl.textContent = "⚡ Ajouts automatiques (data/mods.json)";
+    lbl.textContent = "🌐 Cartes de la communauté";
     container.appendChild(lbl);
     const rGrid = document.createElement("div");
     rGrid.className = "cards-grid";
     remoteItems.forEach(item => rGrid.appendChild(buildCardEl(item)));
     container.appendChild(rGrid);
   }
+
   const baseLbl = document.createElement("div");
   baseLbl.className = "section-label";
   baseLbl.textContent = "🏠 Rubriques principales";
   container.appendChild(baseLbl);
   const grid = document.createElement("div");
   grid.className = "cards-grid";
-  const mergedBuiltins = applyBuiltinOverrides(CARDS, overridesObj);
-  mergedBuiltins.forEach(c => grid.appendChild(buildCardEl(c)));
+  CARDS.forEach(c => grid.appendChild(buildCardEl(c)));
   container.appendChild(grid);
 }
 
@@ -426,42 +473,31 @@ function showDetail(item) {
 
   const imgSrc = normalizeGithubImageUrl(item.image || "");
   const imgHtml = imgSrc
-    ? `<img src="${imgSrc}" alt="${item.name}" style="width:100%;max-height:210px;object-fit:cover;border-radius:8px;margin:8px 0;border:1px solid rgba(255,215,0,0.25);display:block;">`
+    ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.name)}" style="width:100%;max-height:210px;object-fit:cover;border-radius:8px;margin:8px 0;border:1px solid rgba(255,215,0,0.25);display:block;">`
     : "";
 
   let actionHtml = "";
-  if (item.href) {
+  if (item.href && /^[a-z0-9_-]+\.html$/i.test(item.href)) {
     const slug = item.href.replace(/\.html$/i, "");
-    actionHtml += `<a href="${item.href}" class="link-btn" onclick="window.history.pushState({}, '', '${slug}')">Ouvrir la page ${item.name} ↗</a>`;
+    actionHtml += `<a href="${escapeHtml(item.href)}" class="link-btn" onclick="window.history.pushState({}, '', '${escapeHtml(slug)}')">Ouvrir la page ${escapeHtml(item.name)} ↗</a>`;
   }
   if (item.links && item.links.length) {
-    actionHtml += item.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="link-btn">${l.label} ↗</a>`).join("");
+    actionHtml += item.links
+      .map(l => ({ label: l.label || "Ouvrir la ressource", url: isSafeHttpUrl(l.url) }))
+      .filter(l => l.url)
+      .map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="link-btn">${escapeHtml(l.label)} ↗</a>`)
+      .join("");
   }
+
   document.getElementById("detailContent").innerHTML = `
-    <div class="detail-title gold-text">${item.icon} ${item.name}</div>
+    <div class="detail-title gold-text">${escapeHtml(item.icon || "📌")} ${escapeHtml(item.name)}</div>
     ${imgHtml}
-    <div class="detail-desc">${item.desc}</div>
-    <div class="detail-meta">${(item.tags || []).map(t => `<span class="meta-tag">${t}</span>`).join("")}</div>
-    ${item.tutorial ? `<div class="tutorial-content">${item.tutorial}</div>` : ""}
+    <div class="detail-desc">${escapeHtml(item.desc)}</div>
+    <div class="detail-meta">${(item.tags || []).map(t => `<span class="meta-tag">${escapeHtml(t)}</span>`).join("")}</div>
+    ${item.tutorial ? `<div class="tutorial-content">${escapeHtml(item.tutorial)}</div>` : ""}
     ${actionHtml}
   `;
   if (window.innerWidth < 900) panel.scrollIntoView({ behavior: "smooth" });
-}
-
-function mapModItem(mod) {
-  const pub = mod.publication || {};
-  const extraLinks = Array.isArray(pub.liens) && pub.liens.length
-    ? pub.liens.map(l => ({ label: l.label || "Ouvrir la ressource", url: l.url }))
-    : (pub.lien ? [{ label: "Ouvrir la ressource", url: pub.lien }] : []);
-  return {
-    icon: "⚡",
-    name: pub.titre || mod.jeu || mod.id || "Nouvelle entrée",
-    desc: mod.explication || "",
-    image: pub.image || mod.image || "",
-    tags: [mod.categorie, mod.sous_categorie, mod.jeu, pub.type].filter(Boolean),
-    links: extraLinks,
-    tutorial: [pub.date_ajout ? "# Date : " + pub.date_ajout : "", mod.wiki || ""].filter(Boolean).join("\n\n")
-  };
 }
 
 function syncDetailsPanelState() {
@@ -476,6 +512,49 @@ function syncDetailsPanelState() {
   }
 }
 
+function updateAuthUI() {
+  const loggedOut = document.getElementById("authLoggedOutBox");
+  const loggedIn = document.getElementById("authLoggedInBox");
+  const emailEl = document.getElementById("currentUserEmail");
+  const btnProf = document.getElementById("btnProfileHeader");
+
+  if (currentUser) {
+    if (loggedOut) loggedOut.style.display = "none";
+    if (loggedIn) loggedIn.style.display = "block";
+    if (emailEl) emailEl.textContent = currentUser.email || "Membre";
+    if (btnProf) btnProf.title = "Profil (" + (currentUser.email || "Connecté") + ")";
+  } else {
+    if (loggedOut) loggedOut.style.display = "block";
+    if (loggedIn) loggedIn.style.display = "none";
+    if (btnProf) btnProf.title = "Connexion / Compte";
+  }
+}
+
+async function loadCommunityCards() {
+  if (!sbClient) return;
+  const { data, error } = await sbClient
+    .from("community_cards")
+    .select("id, title, description, url, tags, created_at")
+    .order("created_at", { ascending: false })
+    .limit(30);
+
+  if (!error && Array.isArray(data)) {
+    communityCards = data.map(row => {
+      const safeUrl = isSafeHttpUrl(row.url);
+      return {
+        id: "comm-" + row.id,
+        icon: "🌐",
+        name: row.title || "Carte communauté",
+        desc: row.description || "",
+        tags: Array.isArray(row.tags) && row.tags.length ? row.tags : ["Communauté"],
+        links: safeUrl ? [{ label: "Ouvrir le lien", url: safeUrl }] : [],
+        tutorial: "Carte publiée dans la rubrique Communauté."
+      };
+    });
+    renderCards(communityCards);
+  }
+}
+
 document.querySelectorAll(".top-nav a, .sidebar a").forEach(a => {
   a.addEventListener("click", (e) => {
     const href = a.getAttribute("href");
@@ -486,11 +565,92 @@ document.querySelectorAll(".top-nav a, .sidebar a").forEach(a => {
     }
   });
 });
-document.getElementById("btnDiscordHeader")?.addEventListener("click", () => window.open("https://discord.gg/xzqhhXdH9j", "_blank"));
-document.getElementById("btnClose")?.addEventListener("click", () => { if (confirm("Fermer ?")) window.close(); });
+
+document.getElementById("btnDiscordHeader")?.addEventListener("click", () => {
+  window.open("https://discord.gg/xzqhhXdH9j", "_blank", "noopener,noreferrer");
+});
+document.getElementById("btnClose")?.addEventListener("click", () => {
+  if (confirm("Fermer ?")) window.close();
+});
 document.getElementById("btnCollapseRight")?.addEventListener("click", () => {
   document.getElementById("rightPanel").classList.toggle("collapsed");
   syncDetailsPanelState();
+});
+
+document.getElementById("btnProfileHeader")?.addEventListener("click", () => {
+  const modal = document.getElementById("authModal");
+  if (modal) modal.style.display = "flex";
+});
+document.getElementById("btnCloseAuthModal")?.addEventListener("click", () => {
+  const modal = document.getElementById("authModal");
+  if (modal) modal.style.display = "none";
+});
+
+document.getElementById("btnSignIn")?.addEventListener("click", async () => {
+  const fb = document.getElementById("authFeedback");
+  if (!sbClient) return (fb.textContent = "Renseigne SUPABASE_URL et SUPABASE_KEY.");
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const { error } = await sbClient.auth.signInWithPassword({ email, password });
+  fb.textContent = error ? error.message : "Connexion réussie.";
+});
+
+document.getElementById("btnSignUp")?.addEventListener("click", async () => {
+  const fb = document.getElementById("authFeedback");
+  if (!sbClient) return (fb.textContent = "Renseigne SUPABASE_URL et SUPABASE_KEY.");
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const { error } = await sbClient.auth.signUp({ email, password });
+  fb.textContent = error ? error.message : "Compte créé ! Vérifie tes e-mails si la confirmation est activée.";
+});
+
+document.getElementById("btnSignOut")?.addEventListener("click", async () => {
+  if (!sbClient) return;
+  await sbClient.auth.signOut();
+  document.getElementById("authFeedback").textContent = "Déconnecté.";
+});
+
+document.getElementById("btnPublishCard")?.addEventListener("click", async () => {
+  const fb = document.getElementById("authFeedback");
+  if (!sbClient || !currentUser) {
+    fb.textContent = "Connexion obligatoire pour publier une carte.";
+    return;
+  }
+  const title = document.getElementById("newCardTitle").value.trim();
+  const description = document.getElementById("newCardDesc").value.trim();
+  const rawUrl = document.getElementById("newCardUrl").value.trim();
+  const safeUrl = isSafeHttpUrl(rawUrl);
+
+  if (title.length < 3 || title.length > 80) {
+    fb.textContent = "Le titre doit contenir entre 3 et 80 caractères.";
+    return;
+  }
+  if (description.length < 5 || description.length > 240) {
+    fb.textContent = "La description doit contenir entre 5 et 240 caractères.";
+    return;
+  }
+  if (rawUrl && !safeUrl) {
+    fb.textContent = "Lien invalide (seuls http:// et https:// sont acceptés).";
+    return;
+  }
+
+  const { error } = await sbClient.from("community_cards").insert({
+    title,
+    description,
+    url: safeUrl || null,
+    author_id: currentUser.id,
+    tags: ["Communauté", "Membre"]
+  });
+
+  if (error) {
+    fb.textContent = "Erreur : " + error.message;
+  } else {
+    fb.textContent = "Carte publiée dans Communauté !";
+    document.getElementById("newCardTitle").value = "";
+    document.getElementById("newCardDesc").value = "";
+    document.getElementById("newCardUrl").value = "";
+    await loadCommunityCards();
+  }
 });
 
 if (!KEEP_DETAILS_PANEL) {
@@ -498,7 +658,19 @@ if (!KEEP_DETAILS_PANEL) {
 }
 syncDetailsPanelState();
 stripHtmlFromCurrentUrl();
-renderCards([], {});
+renderCards([]);
+
+if (sbClient) {
+  sbClient.auth.onAuthStateChange((_event, session) => {
+    currentUser = session?.user || null;
+    updateAuthUI();
+  });
+  sbClient.auth.getUser().then(({ data }) => {
+    currentUser = data?.user || null;
+    updateAuthUI();
+  });
+  loadCommunityCards();
+}
 </script>
 
 <!-- VAZ_STUDIO_STRICT_1SLOT_START -->
