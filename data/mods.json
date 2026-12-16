@@ -8,7 +8,8 @@
     "Linux",
     "IA & MCP",
     "IDEs",
-    "404"
+    "404",
+    "Compte"
   ],
   "category_descriptions": {
     "Pirate": "Jeux Nitendo,playstation,ISO/PKG & NSP/XCI,packs"
@@ -311,6 +312,46 @@
         "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796495509074-495957.png",
         "date_ajout": "builtin"
       }
+    },
+    "builtin-pirate-bs": {
+      "categorie": "Pirate",
+      "sous_categorie": "Mobile",
+      "jeu": "Brawl Stars",
+      "explication": "Arène mobile de Supercell. Telegram pour datamines.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797433867310-501643.jpg",
+      "largeur_carte": 2,
+      "double_carte": true,
+      "ouvrir_details": true,
+      "tags": [
+        "Pirate",
+        "Mobile",
+        "Brawl Stars",
+        "Telegram",
+        "APK",
+        "Supercell"
+      ],
+      "wiki": "Deux canaux Telegram pour datamines et mods.",
+      "publication": {
+        "titre": "Brawl Stars",
+        "type": "Telegram",
+        "lien": "https://t.me/bsdatamines",
+        "liens": [
+          {
+            "label": "Telegram — BS Datamines",
+            "url": "https://t.me/bsdatamines"
+          },
+          {
+            "label": "Telegram — JZ Brawl",
+            "url": "https://t.me/jzbrawl"
+          },
+          {
+            "label": "Telegram — Zeff Cheat",
+            "url": "https://t.me/zeff_cheat"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797433867310-501643.jpg",
+        "date_ajout": "builtin"
+      }
     }
   },
   "mods": [
@@ -352,8 +393,8 @@
       "jeu": "Tout type Jeux",
       "explication": "AllRecomps est un catalogue indépendant et gratuit qui recense les ports natifs et recompilations de jeux classiques de console pour PC. Le site agit comme une bibliothèque indexée plutôt qu'un site de téléchargement direct, fournissant des fiches détaillées pour chacun des 149 projets (chiffres de 2026) listés.",
       "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796502144655-495974.png",
-      "largeur_carte": 1,
-      "double_carte": false,
+      "largeur_carte": 2,
+      "double_carte": true,
       "ouvrir_details": false,
       "wiki": "",
       "tags": [
