@@ -1,6 +1,8 @@
 window.VAZ_SUPABASE_CONFIG = {
-  url: "https://xoxxpxjhiqesxhwrudii.supabase.co",
-  anonKey: "sb_publishable_iChK6_lLE7rB2gU6rUPiuQ_XxaeyZdo",
+  url: "https://VOTRE-PROJET.supabase.co",
+  anonKey: "VOTRE_CLE_ANON_PUBLIQUE",
+  siteOrigin: "https://24vaztoodix24-lang.github.io",
+  basePath: "/Vaztoodix.com-/",
   tableProfiles: "profiles",
   tableCards: "community_cards",
   tablePrefs: "user_preferences",
@@ -51,6 +53,21 @@ window.VazClient = (function () {
     return clientInstance;
   }
 
+  function getSiteBaseUrl() {
+    const cfg = window.VAZ_SUPABASE_CONFIG || {};
+    if (window.location.hostname && window.location.hostname.endsWith("github.io")) {
+      const origin = window.location.origin;
+      const parts = window.location.pathname.split("/").filter(Boolean);
+      const repoFolder = parts.length > 0 ? `/${parts[0]}/` : "/";
+      return `${origin}${repoFolder}`;
+    }
+    const origin = (cfg.siteOrigin || "https://24vaztoodix24-lang.github.io").replace(/\/+$/, "");
+    let base = cfg.basePath || "/Vaztoodix.com-/";
+    if (!base.startsWith("/")) base = "/" + base;
+    if (!base.endsWith("/")) base = base + "/";
+    return `${origin}${base}`;
+  }
+
   function getSafeNextUrl() {
     const params = new URLSearchParams(window.location.search);
     const rawNext = (params.get("next") || "").trim();
@@ -61,5 +78,5 @@ window.VazClient = (function () {
     return rawNext;
   }
 
-  return { getClient, getSafeNextUrl };
+  return { getClient, getSiteBaseUrl, getSafeNextUrl };
 })();
