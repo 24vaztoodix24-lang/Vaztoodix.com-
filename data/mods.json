@@ -392,6 +392,38 @@
         "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797522297316-502006.jpg",
         "date_ajout": "builtin"
       }
+    },
+    "builtin-pirate-forest": {
+      "categorie": "Pirate",
+      "sous_categorie": "Packs",
+      "jeu": "The Forest",
+      "explication": "Survie et horreur en monde ouvert. Archives Mega.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797524268511-502012.webp",
+      "largeur_carte": 1,
+      "double_carte": false,
+      "ouvrir_details": true,
+      "tags": [
+        "Pirate",
+        "Packs",
+        "The Forest",
+        "Mega",
+        "plus de 1 Go",
+        "Unity"
+      ],
+      "wiki": "Archives du jeu sur Mega (plus de 1 Go).",
+      "publication": {
+        "titre": "The Forest",
+        "type": "Mega",
+        "lien": "https://mega.nz/folder/H0JUxDDb#2yurAlAoz-10Vyn1A7a1dg",
+        "liens": [
+          {
+            "label": "Accéder au dossier Mega",
+            "url": "https://mega.nz/folder/H0JUxDDb#2yurAlAoz-10Vyn1A7a1dg"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797524268511-502012.webp",
+        "date_ajout": "builtin"
+      }
     }
   },
   "mods": [
