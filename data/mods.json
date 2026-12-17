@@ -356,6 +356,42 @@
         "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797433867310-501643.jpg",
         "date_ajout": "builtin"
       }
+    },
+    "builtin-pirate-mc": {
+      "categorie": "Pirate",
+      "sous_categorie": "Packs",
+      "jeu": "Minecraft",
+      "explication": "Bac à sable de Mojang. Mods et clients personnalisés.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797522297316-502006.jpg",
+      "largeur_carte": 2,
+      "double_carte": true,
+      "ouvrir_details": true,
+      "tags": [
+        "Pirate",
+        "Packs",
+        "Minecraft",
+        "Mega",
+        "Discord",
+        "Modding"
+      ],
+      "wiki": "Fichiers sur Mega + communauté Discord active.",
+      "publication": {
+        "titre": "Minecraft",
+        "type": "Mega",
+        "lien": "https://mega.nz/folder/ilpDhYoa#KW3kO79UW1g9ealQ5wY7bg",
+        "liens": [
+          {
+            "label": "Dossier Mega",
+            "url": "https://mega.nz/folder/ilpDhYoa#KW3kO79UW1g9ealQ5wY7bg"
+          },
+          {
+            "label": "Communauté Discord",
+            "url": "https://discord.gg/euXbYbuDzq"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797522297316-502006.jpg",
+        "date_ajout": "builtin"
+      }
     }
   },
   "mods": [
