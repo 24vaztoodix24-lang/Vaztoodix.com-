@@ -1,6 +1,6 @@
 window.VAZ_SUPABASE_CONFIG = {
-  url: "https://VOTRE-PROJET.supabase.co",
-  anonKey: "VOTRE_CLE_ANON_PUBLIQUE",
+  url: "https://xoxxpxjhiqesxhwrudii.supabase.co",
+  anonKey: "sb_publishable_iChK6_lLE7rB2gU6rUPiuQ_XxaeyZdo",
   tableProfiles: "profiles",
   tableCards: "community_cards",
   tablePrefs: "user_preferences",
