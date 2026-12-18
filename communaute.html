@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Vaztoodix RE Studio — Communauté (Style itch.io)</title>
+<meta name="description" content="Catalogue Communauté & jeux itch.io — filtres par plateforme, prix, date, genre et tags.">
+<meta name="vaz-site-version" content="5.2.0">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="community-cards.js" defer></script>
+<style>
+  :root {
+    --bg: #0f0f13;
+    --bg-panel: #17171f;
+    --bg-sidebar: #14141a;
+    --bg-card: #1b1b24;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #eaeaf2;
+    --muted: #9898aa;
+    --accent: #fa5c5c;
+    --gold: #ffd700;
+    --badge-bg: #2a2a36;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    min-height: 100%;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* Header style itch.io + Vaztoodix */
+  .itch-header {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    height: 54px;
+    background: #121218;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .itch-header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .vaz-burger-btn {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    background: rgba(255, 215, 0, 0.08);
+    color: var(--gold);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-logo {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 800; font-size: 15px; white-space: nowrap;
+  }
+  .brand-dot {
+    width: 26px; height: 26px; border-radius: 6px;
+    background: linear-gradient(135deg, var(--gold), #b8860b);
+    color: #111; font-size: 10px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .header-nav {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 13px; font-weight: 600; color: var(--muted);
+  }
+  .header-nav a.active {
+    color: #fff;
+    border-bottom: 2px solid var(--accent);
+    padding: 16px 2px 14px;
+  }
+  .itch-search-wrap {
+    flex: 1; max-width: 340px;
+    display: flex; align-items: center;
+    background: #0a0a0f;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0 10px;
+    height: 34px;
+  }
+  .itch-search-wrap input {
+    width: 100%; background: transparent; border: none; outline: none;
+    color: var(--text); font-size: 13px;
+  }
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .btn-outline {
+    padding: 6px 12px; border-radius: 5px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent; color: #fff;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Layout principal : Sidebar filtres + Grille */
+  .itch-layout {
+    display: flex;
+    min-height: calc(100vh - 54px);
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+  .filter-sidebar {
+    width: 245px;
+    flex-shrink: 0;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .filter-heading {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .filter-group summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: #d8d8e6;
+    padding: 6px 0;
+    display: flex; align-items: center; gap: 6px;
+    user-select: none;
+  }
+  .filter-group summary::before { content: "▸"; font-size: 10px; color: var(--muted); }
+  .filter-group[open] summary::before { content: "▾"; }
+  .filter-list { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+  .filter-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 8px; border-radius: 6px;
+    font-size: 13px; color: #b8b8c8;
+    cursor: pointer; border: none; background: transparent;
+    text-align: left; width: 100%;
+    transition: 0.15s;
+  }
+  .filter-item:hover { background: rgba(255,255,255,0.05); color: #fff; }
+  .filter-item.active {
+    background: rgba(250, 92, 92, 0.16);
+    color: #ff8e8e;
+    font-weight: 700;
+  }
+
+  /* Zone contenu */
+  .itch-main {
+    flex: 1;
+    min-width: 0;
+    padding: 18px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .mobile-filter-toggle {
+    display: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-panel);
+    color: #fff; font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    align-items: center; justify-content: space-between;
+  }
+  .page-title-row {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px;
+  }
+  .page-title-row h1 { font-size: 24px; font-weight: 800; }
+  .result-count { font-size: 14px; color: var(--muted); }
+
+  .sort-bar {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    font-size: 13px;
+  }
+  .sort-label { color: var(--muted); font-weight: 600; }
+  .sort-btn {
+    background: transparent; border: none; cursor: pointer;
+    color: #ccc; font-size: 13px; font-weight: 600;
+    padding: 2px 0;
+  }
+  .sort-btn.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+
+  .tags-row {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  }
+  .tag-pill {
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: #14141c;
+    color: #c8c8d8;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .tag-pill:hover { border-color: rgba(255,255,255,0.28); color: #fff; }
+  .tag-pill.active {
+    background: rgba(250, 92, 92, 0.2);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .promo-banner {
+    background: linear-gradient(90deg, #1b2845 0%, #274060 65%, #1d1d2b 100%);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .promo-banner strong { color: #fff; font-size: 14px; }
+  .promo-banner p { color: #c7d5e8; font-size: 12px; margin-top: 2px; }
+  .promo-btn {
+    padding: 7px 14px; border-radius: 6px;
+    background: rgba(250, 92, 92, 0.16);
+    border: 1px solid var(--accent);
+    color: #ff9c9c; font-size: 12px; font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Grille de jeux style itch.io */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .game-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .game-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(250, 92, 92, 0.55);
+  }
+  .game-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    background: #101016;
+  }
+  .game-body {
+    padding: 10px 11px 12px;
+    display: flex; flex-direction: column; gap: 4px;
+    flex: 1;
+  }
+  .game-title-row {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 6px;
+  }
+  .game-title {
+    font-size: 14px; font-weight: 700; color: #fff; line-height: 1.25;
+  }
+  .price-badge {
+    font-size: 11px; font-weight: 700;
+    padding: 2px 6px; border-radius: 4px;
+    background: var(--badge-bg); color: #d8d8e6;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .price-badge.free { background: rgba(46, 204, 113, 0.18); color: #6ee7a0; }
+  .price-badge.sale { background: rgba(52, 152, 219, 0.25); color: #7cc4fa; }
+  .game-desc {
+    font-size: 12px; color: var(--muted); line-height: 1.35;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .game-author { font-size: 11px; color: #b4b4c6; margin-top: 2px; }
+  .game-genre { font-size: 11px; color: #8c8ca0; }
+  .game-meta-bottom {
+    margin-top: auto; padding-top: 6px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .platform-icons { font-size: 12px; color: #b0b0c0; display: flex; gap: 5px; align-items: center; }
+  .web-flag {
+    font-size: 10px; font-weight: 700;
+    padding: 2px 5px; border-radius: 3px;
+    background: #2f313e; color: #e2e4f0;
+  }
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--muted);
+    background: var(--bg-panel);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+  }
+
+  @media (max-width: 820px) {
+    .header-nav { display: none; }
+    .itch-layout { flex-direction: column; }
+    .mobile-filter-toggle { display: flex; }
+    .filter-sidebar {
+      width: 100%;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      display: none;
+    }
+    .filter-sidebar.open { display: flex; }
+    .games-grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="itch-header">
+  <div class="itch-header-left">
+    <button type="button" class="vaz-burger-btn" id="vazMenuBtn" aria-label="Ouvrir le menu">☰</button>
+    <a href="index.html" class="brand-logo">
+      <span class="brand-dot">RE</span>
+      <span>Vaztoodix</span>
+    </a>
+    <nav class="header-nav">
+      <a href="communaute.html" class="active">Communauté</a>
+      <a href="mods.html">Mods &amp; APK</a>
+      <a href="switch.html">Pirate</a>
+    </nav>
+  </div>
+
+  <div class="itch-search-wrap">
+    <input type="search" id="searchInput" placeholder="Rechercher un jeu, tag ou créateur...">
+  </div>
+
+  <div class="header-actions">
+    <a href="compte.html" class="btn-outline">Compte</a>
+  </div>
+</header>
+
+<div class="itch-layout">
+  <aside class="filter-sidebar" id="filterSidebar">
+    <div class="filter-heading">Filter Results</div>
+
+    <details class="filter-group" open>
+      <summary>Platform</summary>
+      <div class="filter-list" id="platformFilters">
+        <button class="filter-item active" data-platform="all">✨ Toutes</button>
+        <button class="filter-item" data-platform="web">🌐 Play in browser</button>
+        <button class="filter-item" data-platform="windows">🪟 Windows</button>
+        <button class="filter-item" data-platform="macos">🍎 macOS</button>
+        <button class="filter-item" data-platform="linux">🐧 Linux</button>
+        <button class="filter-item" data-platform="android">🤖 Android</button>
+        <button class="filter-item" data-platform="ios">📱 iOS</button>
+      </div>
+    </details>
+
+    <details class="filter-group" open>
+      <summary>Price</summary>
+      <div class="filter-list" id="priceFilters">
+        <button class="filter-item active" data-price="all">✨ Tous</button>
+        <button class="filter-item" data-price="free">★ Free</button>
+        <button class="filter-item" data-price="sale">★ On Sale</button>
+        <button class="filter-item" data-price="paid">🛒 Paid</button>
+      </div>
+    </details>
+
+    <details class="filter-group" open>
+      <summary>When</summary>
+      <div class="filter-list" id="whenFilters">
+        <button class="filter-item active" data-when="all">🕒 Tout</button>
+        <button class="filter-item" data-when="1">🕒 Last Day</button>
+        <button class="filter-item" data-when="7">🕒 Last 7 days</button>
+        <button class="filter-item" data-when="30">🕒 Last 30 days</button>
+      </div>
+    </details>
+
+    <details class="filter-group">
+      <summary>Genre</summary>
+      <div class="filter-list" id="genreFilters">
+        <button class="filter-item active" data-genre="all">Tous les genres</button>
+        <button class="filter-item" data-genre="Visual Novel">Visual Novel</button>
+        <button class="filter-item" data-genre="Action">Action</button>
+        <button class="filter-item" data-genre="Horror">Horror</button>
+        <button class="filter-item" data-genre="Simulation">Simulation</button>
+        <button class="filter-item" data-genre="Survival">Survival</button>
+        <button class="filter-item" data-genre="RPG">RPG</button>
+      </div>
+    </details>
+  </aside>
+
+  <main class="itch-main">
+    <button type="button" class="mobile-filter-toggle" id="mobileFilterBtn">
+      <span>⚙ Filtres (Plateforme, Prix, Genre)</span>
+      <span id="mobileFilterArrow">▾</span>
+    </button>
+
+    <div class="page-title-row">
+      <h1>Top Games <span style="color:var(--muted);font-weight:500;">(itch.io &amp; Communauté)</span></h1>
+      <span class="result-count" id="resultCount">(0 résultats)</span>
+    </div>
+
+    <div class="sort-bar" id="sortBar">
+      <span class="sort-label">⇅ Sort by</span>
+      <button class="sort-btn active" data-sort="popular">Popular</button>
+      <button class="sort-btn" data-sort="new_popular">New &amp; Popular</button>
+      <button class="sort-btn" data-sort="top_rated">Top rated</button>
+      <button class="sort-btn" data-sort="recent">Most Recent</button>
+    </div>
+
+    <div class="tags-row" id="tagsRow">
+      <button class="tag-pill active" data-tag="all">Tous</button>
+      <button class="tag-pill" data-tag="Visual Novel">Visual Novel</button>
+      <button class="tag-pill" data-tag="Horror">Horror</button>
+      <button class="tag-pill" data-tag="Singleplayer">Singleplayer</button>
+      <button class="tag-pill" data-tag="Indie">Indie</button>
+      <button class="tag-pill" data-tag="Simulation">Simulation</button>
+      <button class="tag-pill" data-tag="Survival">Survival</button>
+      <button class="tag-pill" data-tag="3D">3D</button>
+      <button class="tag-pill" data-tag="Retro">Retro</button>
+    </div>
+
+    <div class="promo-banner">
+      <div>
+        <strong>Explore les jeux sur itch.io</strong>
+        <p>Découvre des jeux indés ou ajoute les fiches de la communauté Vaztoodix.</p>
+      </div>
+      <a class="promo-btn" href="https://itch.io/games" target="_blank" rel="noopener noreferrer">Ouvrir itch.io ↗</a>
+    </div>
+
+    <div class="games-grid" id="gamesGrid"></div>
+    <div id="supabase-member-banner"></div>
+    <div id="supabase-community-grid" class="games-grid"></div>
+  </main>
+</div>
+
+<script>
+// Catalogue de démonstration & liens réels vers itch.io (modifiables librement)
+const ITCH_GAMES = [
+  {
+    title: "Killer Chat! Original Edition",
+    desc: "You're a writer that's been mistaken for a killer in an online chatroom.",
+    author: "rosesrot",
+    genre: "Visual Novel",
+    priceLabel: "Free",
+    priceType: "free",
+    platforms: ["windows", "macos", "linux"],
+    tags: ["Visual Novel", "Horror", "Singleplayer", "Indie"],
+    daysAgo: 5,
+    popularity: 98,
+    rating: 4.9,
+    image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&q=70",
+    url: "https://itch.io/games/tag-visual-novel"
+  },
+  {
+    title: "Blokia Designer 1.2",
+    desc: "Design retro mobile phones like it's the year 2000 directly in your browser.",
+    author: "outstar",
+    genre: "Simulation",
+    priceLabel: "Free",
+    priceType: "free",
+    platforms: ["web", "windows", "linux"],
+    tags: ["Simulation", "Retro", "Indie", "Singleplayer"],
+    daysAgo: 2,
+    popularity: 91,
+    rating: 4.7,
+    image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=70",
+    url: "https://itch.io/games/free/platform-web"
+  },
+  {
+    title: "Lost in Limbo [EARLY ACCESS]",
+    desc: "Survival adventure with exploration, crafting and atmospheric worlds.",
+    author: "Ravenstar Games",
+    genre: "Survival",
+    priceLabel: "$8.62",
+    priceType: "paid",
+    platforms: ["windows", "linux"],
+    tags: ["Survival", "3D", "Indie", "Singleplayer"],
+    daysAgo: 12,
+    popularity: 88,
+    rating: 4.6,
+    image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&q=70",
+    url: "https://itch.io/games/tag-survival"
+  },
+  {
+    title: "Spare Parts: Episode 3",
+    desc: "Dark narrative indie episode. Find your place in a surreal city.",
+    author: "Sophie Rose",
+    genre: "Visual Novel",
+    priceLabel: "-10%",
+    priceType: "sale",
+    platforms: ["windows", "macos", "android"],
+    tags: ["Visual Novel", "Horror", "Indie"],
+    daysAgo: 1,
+    popularity: 94,
+    rating: 4.8,
+    image: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=600&q=70",
+    url: "https://itch.io/games/on-sale"
+  },
+  {
+    title: "Night Signal Terminal",
+    desc: "Short psychological horror mystery played inside a haunted Linux terminal.",
+    author: "VazIndie",
+    genre: "Horror",
+    priceLabel: "Free",
+    priceType: "free",
+    platforms: ["web", "linux", "android"],
+    tags: ["Horror", "Retro", "Singleplayer", "Indie"],
+    daysAgo: 6,
+    popularity: 85,
+    rating: 4.5,
+    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=70",
+    url: "https://itch.io/games/tag-horror"
+  },
+  {
+    title: "Pocket Arena 3D",
+    desc: "Fast-paced low-poly 3D action game optimized for mobile and low-end PC.",
+    author: "PixelForge",
+    genre: "Action",
+    priceLabel: "Free",
+    priceType: "free",
+    platforms: ["android", "ios", "windows", "web"],
+    tags: ["3D", "Indie", "Action"],
+    daysAgo: 18,
+    popularity: 82,
+    rating: 4.4,
+    image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=600&q=70",
+    url: "https://itch.io/games/platform-android"
+  }
+];
+
+const PLATFORM_ICONS = {
+  web: "🌐",
+  windows: "🪟",
+  macos: "🍎",
+  linux: "🐧",
+  android: "🤖",
+  ios: "📱"
+};
+
+const state = {
+  search: "",
+  platform: "all",
+  price: "all",
+  when: "all",
+  genre: "all",
+  tag: "all",
+  sort: "popular"
+};
+
+function renderGames() {
+  const grid = document.getElementById("gamesGrid");
+  const countEl = document.getElementById("resultCount");
+  const q = state.search.trim().toLowerCase();
+
+  let list = ITCH_GAMES.filter(g => {
+    if (state.platform !== "all" && !g.platforms.includes(state.platform)) return false;
+    if (state.price !== "all" && g.priceType !== state.price) return false;
+    if (state.when !== "all" && g.daysAgo > Number(state.when)) return false;
+    if (state.genre !== "all" && g.genre !== state.genre) return false;
+    if (state.tag !== "all" && !g.tags.includes(state.tag)) return false;
+    if (q) {
+      const hay = `${g.title} ${g.desc} ${g.author} ${g.genre} ${g.tags.join(" ")}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  list = list.slice().sort((a, b) => {
+    if (state.sort === "top_rated") return b.rating - a.rating;
+    if (state.sort === "recent") return a.daysAgo - b.daysAgo;
+    if (state.sort === "new_popular") return (b.popularity - b.daysAgo * 2) - (a.popularity - a.daysAgo * 2);
+    return b.popularity - a.popularity;
+  });
+
+  countEl.textContent = `(${list.length} résultat${list.length > 1 ? "s" : ""})`;
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state">Aucun jeu ne correspond à ces filtres. Clique sur <strong>Toutes / Tous</strong> pour réinitialiser.</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(g => {
+    const badgeClass = g.priceType === "free" ? "free" : (g.priceType === "sale" ? "sale" : "");
+    const iconsHtml = g.platforms.map(p => p === "web"
+      ? `<span class="web-flag">Play in browser</span>`
+      : `<span title="${p}">${PLATFORM_ICONS[p] || ""}</span>`
+    ).join("");
+    return `
+      <a class="game-card" href="${g.url}" target="_blank" rel="noopener noreferrer">
+        <img class="game-thumb" src="${g.image}" alt="${g.title}" loading="lazy">
+        <div class="game-body">
+          <div class="game-title-row">
+            <div class="game-title">${g.title}</div>
+            <span class="price-badge ${badgeClass}">${g.priceLabel}</span>
+          </div>
+          <div class="game-desc">${g.desc}</div>
+          <div class="game-author">${g.author}</div>
+          <div class="game-genre">${g.genre}</div>
+          <div class="game-meta-bottom">
+            <div class="platform-icons">${iconsHtml}</div>
+          </div>
+        </div>
+      </a>
+    `;
+  }).join("");
+}
+
+function bindFilterGroup(containerId, key, attr) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    el.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state[key] = btn.getAttribute(attr);
+    renderGames();
+  });
+}
+
+bindFilterGroup("platformFilters", "platform", "data-platform");
+bindFilterGroup("priceFilters", "price", "data-price");
+bindFilterGroup("whenFilters", "when", "data-when");
+bindFilterGroup("genreFilters", "genre", "data-genre");
+bindFilterGroup("tagsRow", "tag", "data-tag");
+bindFilterGroup("sortBar", "sort", "data-sort");
+
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  state.search = e.target.value;
+  renderGames();
+});
+
+document.getElementById("mobileFilterBtn").addEventListener("click", () => {
+  const sb = document.getElementById("filterSidebar");
+  const open = sb.classList.toggle("open");
+  document.getElementById("mobileFilterArrow").textContent = open ? "▴" : "▾";
+});
+
+renderGames();
+</script>
+</body>
+</html>
