@@ -1,5 +1,6 @@
 {
   "categories": [
+    "Communauté",
     "Pirate",
     "Mods & APK",
     "Outils RE",
@@ -9,6 +10,7 @@
     "IA & MCP",
     "IDEs",
     "404",
+    "Communaute",
     "Compte"
   ],
   "category_descriptions": {
@@ -399,8 +401,8 @@
       "jeu": "The Forest",
       "explication": "Survie et horreur en monde ouvert. Archives Mega.",
       "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797524268511-502012.webp",
-      "largeur_carte": 1,
-      "double_carte": false,
+      "largeur_carte": 2,
+      "double_carte": true,
       "ouvrir_details": true,
       "tags": [
         "Pirate",
@@ -413,11 +415,11 @@
       "wiki": "Archives du jeu sur Mega (plus de 1 Go).",
       "publication": {
         "titre": "The Forest",
-        "type": "Mega",
+        "type": "Pirate",
         "lien": "https://mega.nz/folder/H0JUxDDb#2yurAlAoz-10Vyn1A7a1dg",
         "liens": [
           {
-            "label": "Accéder au dossier Mega",
+            "label": "dossier Mega / Télécharger + / Steam",
             "url": "https://mega.nz/folder/H0JUxDDb#2yurAlAoz-10Vyn1A7a1dg"
           }
         ],
