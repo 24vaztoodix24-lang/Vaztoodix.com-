@@ -553,8 +553,8 @@
       "jeu": "",
       "explication": "Frida / Mt Manager/ Winlator /Des utilitaires très utilisés sur Android pour explorer l'arborescence des fichiers, inspecter ou modifier des archives APK, éditer des ressources/XML ou du code (smali), et gérer les signatures/réassemblages d'applications.",
       "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797677815431-502402.jpg",
-      "largeur_carte": 2,
-      "double_carte": true,
+      "largeur_carte": 1,
+      "double_carte": false,
       "ouvrir_details": true,
       "wiki": "Winlator ( Box64 / Trio) : Un environnement d'exécution pour Android qui permet de lancer des applications et jeux Windows (x86 / x64) sur smartphone ou tablette via des couches de traduction/compatibilité (comme Box64/Wine/DXVK).\n​Frida box : Un framework d'instrumentation dynamique utilisé en reverse engineering et analyse d'applications pour observer, tracer ou modifier le comportement d'un programme à l'exécution.",
       "tags": [
