@@ -453,6 +453,32 @@
         "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797677418697-502402.jpg",
         "date_ajout": "builtin"
       }
+    },
+    "builtin-mods-apk-2": {
+      "categorie": "Mods & APK",
+      "sous_categorie": "Android APK",
+      "jeu": "Mods & APK — Pack 2",
+      "explication": "Deuxième carte de la page mods.html prête à personnaliser depuis l'admin.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797677597054-502402.jpg",
+      "largeur_carte": 2,
+      "double_carte": true,
+      "ouvrir_details": true,
+      "tags": [
+        "Mods & APK",
+        "Android APK",
+        "Mods & APK — Pack 2",
+        "APK",
+        "Mods"
+      ],
+      "wiki": "# ===== MODS & APK — PACK 2 =====\n# ===== FIN =====",
+      "publication": {
+        "titre": "Mods & APK — Pack 2",
+        "type": "APK",
+        "lien": "",
+        "liens": [],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797677597054-502402.jpg",
+        "date_ajout": "builtin"
+      }
     }
   },
   "mods": [
