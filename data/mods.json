@@ -426,6 +426,33 @@
         "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797524268511-502012.webp",
         "date_ajout": "builtin"
       }
+    },
+    "builtin-mods-apk-1": {
+      "categorie": "Mods & APK",
+      "sous_categorie": "Android APK",
+      "jeu": "Mods & APK — Pack 1",
+      "explication": "Carte de la page mods.html — modifie le titre, la description, les tags et le lien dans l'admin.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797677418697-502402.jpg",
+      "largeur_carte": 1,
+      "double_carte": false,
+      "ouvrir_details": true,
+      "tags": [
+        "Mods & APK",
+        "Android APK",
+        "Mods & APK — Pack 1",
+        "APK",
+        "Android",
+        "Mod"
+      ],
+      "wiki": "# ===== MODS & APK — PACK 1 =====\nAjoute ici les instructions d'installation ou de signature.\n# ===== FIN =====",
+      "publication": {
+        "titre": "Mods & APK — Pack 1",
+        "type": "APK",
+        "lien": "",
+        "liens": [],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797677418697-502402.jpg",
+        "date_ajout": "builtin"
+      }
     }
   },
   "mods": [
