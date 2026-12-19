@@ -480,6 +480,37 @@
         "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797677597054-502402.jpg",
         "date_ajout": "builtin"
       }
+    },
+    "builtin-index-pirate": {
+      "categorie": "Accueil",
+      "sous_categorie": "Rubrique",
+      "jeu": "Pirate",
+      "explication": "Jeux Pirate/Cheats Nitendo,playstation,ISO/PKG,NSP/XCI & packs.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797682552068-502424.jpg",
+      "largeur_carte": 1,
+      "double_carte": false,
+      "ouvrir_details": true,
+      "tags": [
+        "Accueil",
+        "Rubrique",
+        "Pirate",
+        "NSP/XCI",
+        "Packs"
+      ],
+      "wiki": "Ouvre la rubrique Pirate pour parcourir les fiches et liens.",
+      "publication": {
+        "titre": "Pirate",
+        "type": "Pirate",
+        "lien": "switch.html",
+        "liens": [
+          {
+            "label": "Ouvrir la page Pirate",
+            "url": "switch.html"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797682552068-502424.jpg",
+        "date_ajout": "builtin"
+      }
     }
   },
   "mods": [
