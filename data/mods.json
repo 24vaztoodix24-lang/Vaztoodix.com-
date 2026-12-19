@@ -511,6 +511,38 @@
         "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797682552068-502424.jpg",
         "date_ajout": "builtin"
       }
+    },
+    "builtin-index-mods": {
+      "categorie": "Accueil",
+      "sous_categorie": "Rubrique",
+      "jeu": "Mods & APK",
+      "explication": "Modification de paquets APK, smali, signatures et exécutables Windows.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797682610483-502396.png",
+      "largeur_carte": 1,
+      "double_carte": false,
+      "ouvrir_details": true,
+      "tags": [
+        "Accueil",
+        "Rubrique",
+        "Mods & APK",
+        "APK",
+        "Smali",
+        "EXE"
+      ],
+      "wiki": "Ouvre la section Mods & APK pour accéder aux outils et tutoriels.",
+      "publication": {
+        "titre": "Mods & APK",
+        "type": "APK",
+        "lien": "mods.html",
+        "liens": [
+          {
+            "label": "Ouvrir la page Mods & APK",
+            "url": "mods.html"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797682610483-502396.png",
+        "date_ajout": "builtin"
+      }
     }
   },
   "mods": [
@@ -519,18 +551,18 @@
       "categorie": "Mods & APK",
       "sous_categorie": "",
       "jeu": "",
-      "explication": "Frida box / Mt Manager/ Winlator / Bionix /",
+      "explication": "Frida / Mt Manager/ Winlator /Des utilitaires très utilisés sur Android pour explorer l'arborescence des fichiers, inspecter ou modifier des archives APK, éditer des ressources/XML ou du code (smali), et gérer les signatures/réassemblages d'applications.",
       "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797677815431-502402.jpg",
       "largeur_carte": 2,
       "double_carte": true,
       "ouvrir_details": true,
-      "wiki": "Émulation sur Android :\n​Winlator (et variantes Bionic / Box64 / Trio) : Un environnement d'exécution pour Android qui permet de lancer des applications et jeux Windows (x86 / x64) sur smartphone ou tablette via des couches de traduction/compatibilité (comme Box64/Wine/DXVK et les variantes optimisées/communautaires selon les builds).\n​MT Manager / APKTool M : Des utilitaires très utilisés sur Android pour explorer l'arborescence des fichiers, inspecter ou modifier des archives APK, éditer des ressources/XML ou du code (smali), et gérer les signatures/réassemblages d'applications.\n​Frida / Frida Box : Un framework d'instrumentation dynamique utilisé en reverse engineering et analyse d'applications pour observer, tracer ou modifier le comportement d'un programme à l'exécution (accrocher des fonctions, analyser des appels réseau ou des protections).",
+      "wiki": "Winlator ( Box64 / Trio) : Un environnement d'exécution pour Android qui permet de lancer des applications et jeux Windows (x86 / x64) sur smartphone ou tablette via des couches de traduction/compatibilité (comme Box64/Wine/DXVK).\n​Frida box : Un framework d'instrumentation dynamique utilisé en reverse engineering et analyse d'applications pour observer, tracer ou modifier le comportement d'un programme à l'exécution.",
       "tags": [
         "Mods & APK"
       ],
       "publication": {
         "titre": "Emulation Injection Lua",
-        "type": "Ressource",
+        "type": "Mods & APK",
         "lien": "",
         "liens": [],
         "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797677815431-502402.jpg",
