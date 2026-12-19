@@ -1,0 +1,576 @@
+{
+  "categories": [
+    "Accueil",
+    "Communauté",
+    "Pirate",
+    "Mods & APK",
+    "Outils RE",
+    "Lua & Cheats",
+    "Termux",
+    "Linux",
+    "IA & MCP",
+    "IDEs",
+    "404",
+    "Communaute",
+    "Compte"
+  ],
+  "category_descriptions": {
+    "Pirate": "Jeux Nitendo,playstation,ISO/PKG & NSP/XCI,packs"
+  },
+  "videos_zone_rouge": [
+    {
+      "id": "Z7Rgk6bIgyI",
+      "title": "Vidéo 1 — Crack and clone a Paid",
+      "url": "https://youtu.be/Z7Rgk6bIgyI?is=z484mTbCGTC32rI3",
+      "thumb": "https://i.ytimg.com/vi/Z7Rgk6bIgyI/hqdefault.jpg"
+    },
+    {
+      "id": "",
+      "title": "Vidéo 2 — Roblox Executor",
+      "url": "",
+      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg"
+    },
+    {
+      "id": "",
+      "title": "Vidéo 3 — Script Homland",
+      "url": "",
+      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg"
+    },
+    {
+      "id": "",
+      "title": "Vidéo 4 — Script Bloxfruit",
+      "url": "",
+      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg"
+    },
+    {
+      "id": "",
+      "title": "Vidéo 5 — Script Every Ga",
+      "url": "",
+      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg"
+    },
+    {
+      "id": "3T_X1WnxUxA",
+      "title": "Vidéo 6 — Éliminer les virus",
+      "url": "https://youtu.be/3T_X1WnxUxA?is=Z5Lih4QMGjtMa_jg",
+      "thumb": "https://i.ytimg.com/vi/3T_X1WnxUxA/hqdefault.jpg"
+    }
+  ],
+  "playlists_zone_rouge": [
+    {
+      "title": "Playliste complète Modding PC",
+      "meta": "Playlist · Zone Rouge",
+      "countLabel": "8 vidéos",
+      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg",
+      "url": "https://youtube.com/playlist?list=PLcEX-7_OMIPT4ZIcX83AvLfgzDsxNLJQ6&si=MH7V4m53dehfx8Eh"
+    },
+    {
+      "title": "Playliste Complet (Script Roblox,executor..)",
+      "meta": "Playlist - Roblox Executor, Script,Rspy-Rsspy",
+      "countLabel": "8 vidéos",
+      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg",
+      "url": "https://youtube.com/playlist?list=PLfjtzrW4dUm0&si=IFaHGjrRK5iru1Ce"
+    },
+    {
+      "title": "Playlist Complète Cheat Fortnite PC,PS4",
+      "meta": "Playlist - (Cheat,Menu..)",
+      "countLabel": "7 Videos",
+      "thumb": "https://i.ytimg.com/vi/Lfk-ytwkcKo/hqdefault.jpg",
+      "url": "https://youtube.com/playlist?list=PLF6lhoOoXf3Y&si=3MJi_Em3-MlehUK3"
+    }
+  ],
+  "builtin_overrides": {
+    "builtin-switch-mk8d": {
+      "categorie": "Pirate",
+      "sous_categorie": "Switch",
+      "jeu": "Mario Kart 8 Deluxe",
+      "explication": "Course arcade de Nintendo avec tous les DLC.",
+      "image": "https://github.com/Gtx1080tids-lang/Use-Shots/blob/261e9e713350570df7f39f3ca2ad856ec234d782/MK8Deluxe-1920x1080-1.jpg",
+      "tags": [
+        "Pirate",
+        "Switch",
+        "Mario Kart 8 Deluxe",
+        "NSP",
+        "11.3 GB",
+        "v4.0.1"
+      ],
+      "wiki": "# ===== MARIO KART 8 DELUXE =====\nBase + Booster Course Pass\n# ===== FIN =====",
+      "publication": {
+        "titre": "Mario Kart 8 Deluxe",
+        "type": "NSP",
+        "lien": "https://share.zip/file/23bb958c-5caf-45e4-bfc5-59cb801479ce",
+        "liens": [
+          {
+            "label": "Dossier Share.zip— Switch",
+            "url": "https://share.zip/file/23bb958c-5caf-45e4-bfc5-59cb801479ce"
+          }
+        ],
+        "image": "https://github.com/Gtx1080tids-lang/Use-Shots/blob/261e9e713350570df7f39f3ca2ad856ec234d782/MK8Deluxe-1920x1080-1.jpg",
+        "date_ajout": "builtin"
+      }
+    },
+    "builtin-switch-pokemon-za": {
+      "categorie": "Pirate",
+      "sous_categorie": "Switch",
+      "jeu": "Pokémon Legends: Z-A",
+      "explication": "RPG d'action de Game Freak sur Switch. NSP + DLCs.",
+      "image": "https://github.com/Gtx1080tids-lang/Use-Shots/blob/main/news_pokemon_za_bnr.jpg",
+      "tags": [
+        "Pirate",
+        "Switch",
+        "Pokémon Legends: Z-A",
+        "NSP"
+      ],
+      "wiki": "# ===== POKÉMON LEGENDS: Z-A =====\nFormat : NSP + Update + DLC\n# ===== FIN =====",
+      "publication": {
+        "titre": "Pokémon Legends: Z-A",
+        "type": "NSP",
+        "lien": "https://share.zip/file/ab6e3aaf-1f3b-4181-97a1-046f660ded03",
+        "liens": [
+          {
+            "label": "Dossier Mega — Switch",
+            "url": "https://share.zip/file/ab6e3aaf-1f3b-4181-97a1-046f660ded03"
+          }
+        ],
+        "image": "https://github.com/Gtx1080tids-lang/Use-Shots/blob/main/news_pokemon_za_bnr.jpg",
+        "date_ajout": "builtin"
+      }
+    },
+    "builtin-switch-botw": {
+      "categorie": "Pirate",
+      "sous_categorie": "Switch",
+      "jeu": "Zelda: Breath of the Wild",
+      "explication": "Aventure open-world légendaire de Nintendo.",
+      "image": "https://github.com/Gtx1080tids-lang/Use-Shots/blob/main/theLegendOfZeldaBreathOfTheWild_E.png",
+      "tags": [
+        "Pirate",
+        "Switch",
+        "Zelda: Breath of the Wild",
+        "NSP",
+        "13.4 GB",
+        "v1.9.0"
+      ],
+      "wiki": "# ===== ZELDA: BREATH OF THE WILD =====\nNSP + Update + DLC\n# ===== FIN =====",
+      "publication": {
+        "titre": "Zelda: Breath of the Wild",
+        "type": "NSP",
+        "lien": "https://share.zip/file/c983a6b9-ed40-44bb-951a-e9c8e7ec1c81",
+        "liens": [
+          {
+            "label": "Dossier share.zip — Switch",
+            "url": "https://share.zip/file/c983a6b9-ed40-44bb-951a-e9c8e7ec1c81"
+          }
+        ],
+        "image": "https://github.com/Gtx1080tids-lang/Use-Shots/blob/main/theLegendOfZeldaBreathOfTheWild_E.png",
+        "date_ajout": "builtin"
+      }
+    },
+    "builtin-pirate-totk": {
+      "categorie": "Pirate",
+      "sous_categorie": "Switch",
+      "jeu": "Zelda: Tears of the Kingdom",
+      "explication": "Suite directe de BOTW, chef-d'œuvre de Nintendo.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796494423390-495949.jpg",
+      "ouvrir_details": true,
+      "tags": [
+        "Pirate",
+        "Switch",
+        "Zelda: Tears of the Kingdom",
+        "XCI",
+        "16.3 GB",
+        "v1.4.3"
+      ],
+      "wiki": "Fichier XCI. Taille : 16.3 GB. Version : v1.4.3.",
+      "publication": {
+        "titre": "Zelda: Tears of the Kingdom",
+        "type": "XCI",
+        "lien": "https://share.zip/file/ebbc1a8f-4a04-4d78-8ea4-48601eaea4ad",
+        "liens": [
+          {
+            "label": "Télécharger sur share.zip",
+            "url": "https://share.zip/file/ebbc1a8f-4a04-4d78-8ea4-48601eaea4ad"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796494423390-495949.jpg",
+        "date_ajout": "builtin"
+      }
+    },
+    "builtin-pirate-smo": {
+      "categorie": "Pirate",
+      "sous_categorie": "Switch",
+      "jeu": "Super Mario Odyssey",
+      "explication": "Plateforme 3D culte de Mario.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796494550617-495950.jpg",
+      "ouvrir_details": true,
+      "tags": [
+        "Pirate",
+        "Switch",
+        "Super Mario Odyssey",
+        "NSP",
+        "5.22 GB",
+        "v1.4.1"
+      ],
+      "wiki": "Fichier NSP. Taille : 5.22 GB. Version : v1.4.1.",
+      "publication": {
+        "titre": "Super Mario Odyssey",
+        "type": "NSP",
+        "lien": "https://share.zip/file/31cd75a0-f191-4e3e-a0fc-6330f0842afa",
+        "liens": [
+          {
+            "label": "Télécharger sur share.zip",
+            "url": "https://share.zip/file/31cd75a0-f191-4e3e-a0fc-6330f0842afa"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796494550617-495950.jpg",
+        "date_ajout": "builtin"
+      }
+    },
+    "builtin-pirate-ssbu": {
+      "categorie": "Pirate",
+      "sous_categorie": "Switch",
+      "jeu": "Super Smash Bros Ultimate",
+      "explication": "Jeu de combat crossover de Nintendo.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796494593842-495951.jpg",
+      "ouvrir_details": true,
+      "tags": [
+        "Pirate",
+        "Switch",
+        "Super Smash Bros Ultimate",
+        "NSP",
+        "17.3 GB",
+        "v13.0.5"
+      ],
+      "wiki": "Fichier NSP. Taille : 17.3 GB. Version : v13.0.5.",
+      "publication": {
+        "titre": "Super Smash Bros Ultimate",
+        "type": "NSP",
+        "lien": "https://share.zip/file/e3520718-d505-4e8d-9e13-eabbab4417db",
+        "liens": [
+          {
+            "label": "Télécharger sur share.zip",
+            "url": "https://share.zip/file/e3520718-d505-4e8d-9e13-eabbab4417db"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796494593842-495951.jpg",
+        "date_ajout": "builtin"
+      }
+    },
+    "builtin-pirate-scarlet": {
+      "categorie": "Pirate",
+      "sous_categorie": "Switch",
+      "jeu": "Pokémon Scarlet",
+      "explication": "Opus principal de la 9ᵉ génération Pokémon.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796494642167-495952.jpg",
+      "ouvrir_details": true,
+      "tags": [
+        "Pirate",
+        "Switch",
+        "Pokémon Scarlet",
+        "XCI",
+        "6.63 GB",
+        "v4.0.0"
+      ],
+      "wiki": "Fichier XCI. Taille : 6.63 GB. Version : v4.0.0.",
+      "publication": {
+        "titre": "Pokémon Scarlet",
+        "type": "XCI",
+        "lien": "https://share.zip/file/20855bdd-afa5-4380-9887-a8235d03758d",
+        "liens": [
+          {
+            "label": "Télécharger sur share.zip",
+            "url": "https://share.zip/file/20855bdd-afa5-4380-9887-a8235d03758d"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796494642167-495952.jpg",
+        "date_ajout": "builtin"
+      }
+    },
+    "builtin-pirate-fn": {
+      "categorie": "Pirate",
+      "sous_categorie": "Packs",
+      "jeu": "Fortnite",
+      "explication": "Battle royale d'Epic Games. Packs de modding sur Mega.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796495509074-495957.png",
+      "largeur_carte": 1,
+      "double_carte": false,
+      "ouvrir_details": true,
+      "tags": [
+        "Pirate",
+        "Packs",
+        "Fortnite",
+        "Mega",
+        "plus de 1 Go",
+        "UE"
+      ],
+      "wiki": "Packs de modding hébergés sur Mega (plus de 1 Go).",
+      "publication": {
+        "titre": "Fortnite",
+        "type": "Pirate",
+        "lien": "https://mega.nz/folder/SsIkWbBR#6lRkIDCfleuqEzRMYQY2uA",
+        "liens": [
+          {
+            "label": "Accéder au dossier Mega",
+            "url": "https://mega.nz/folder/SsIkWbBR#6lRkIDCfleuqEzRMYQY2uA"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796495509074-495957.png",
+        "date_ajout": "builtin"
+      }
+    },
+    "builtin-pirate-bs": {
+      "categorie": "Pirate",
+      "sous_categorie": "Mobile",
+      "jeu": "Brawl Stars",
+      "explication": "Arène mobile de Supercell. Telegram pour datamines.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797433867310-501643.jpg",
+      "largeur_carte": 2,
+      "double_carte": true,
+      "ouvrir_details": true,
+      "tags": [
+        "Pirate",
+        "Mobile",
+        "Brawl Stars",
+        "Telegram",
+        "APK",
+        "Supercell"
+      ],
+      "wiki": "3 canaux Telegram pour Mods Brawl stars .\n• Aimbot Intelligent v3\n• Auto dodge \n• Masquer Le nom contre Bannissement \n• colt Mod\n• ...",
+      "publication": {
+        "titre": "Brawl Stars",
+        "type": "Pirate",
+        "lien": "https://mega.nz/folder/HhwHHIwR#4E-iVDyWONlPN2YRElSyEA",
+        "liens": [
+          {
+            "label": "Télécharger / Mega",
+            "url": "https://mega.nz/folder/HhwHHIwR#4E-iVDyWONlPN2YRElSyEA"
+          },
+          {
+            "label": "Telegram — JZ Brawl",
+            "url": "https://t.me/jzbrawl"
+          },
+          {
+            "label": "Telegram — Zeff Cheat",
+            "url": "https://t.me/zeff_cheat"
+          },
+          {
+            "label": "Telegram — BS Datamines",
+            "url": "https://t.me/bsdatamines"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797433867310-501643.jpg",
+        "date_ajout": "builtin"
+      }
+    },
+    "builtin-pirate-mc": {
+      "categorie": "Pirate",
+      "sous_categorie": "Packs",
+      "jeu": "Minecraft",
+      "explication": "Bac à sable de Mojang. Mods et clients personnalisés.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797522297316-502006.jpg",
+      "largeur_carte": 2,
+      "double_carte": true,
+      "ouvrir_details": true,
+      "tags": [
+        "Pirate",
+        "Packs",
+        "Minecraft",
+        "Mega",
+        "Discord",
+        "Modding"
+      ],
+      "wiki": "Fichiers sur Mega + communauté Discord active.",
+      "publication": {
+        "titre": "Minecraft",
+        "type": "Mega",
+        "lien": "https://mega.nz/folder/ilpDhYoa#KW3kO79UW1g9ealQ5wY7bg",
+        "liens": [
+          {
+            "label": "Dossier Mega",
+            "url": "https://mega.nz/folder/ilpDhYoa#KW3kO79UW1g9ealQ5wY7bg"
+          },
+          {
+            "label": "Communauté Discord",
+            "url": "https://discord.gg/euXbYbuDzq"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797522297316-502006.jpg",
+        "date_ajout": "builtin"
+      }
+    },
+    "builtin-pirate-forest": {
+      "categorie": "Pirate",
+      "sous_categorie": "Packs",
+      "jeu": "The Forest",
+      "explication": "Survie et horreur en monde ouvert. Archives Mega.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797524268511-502012.webp",
+      "largeur_carte": 2,
+      "double_carte": true,
+      "ouvrir_details": true,
+      "tags": [
+        "Pirate",
+        "Packs",
+        "The Forest",
+        "Mega",
+        "plus de 1 Go",
+        "Unity"
+      ],
+      "wiki": "Archives du jeu sur Mega (plus de 1 Go).",
+      "publication": {
+        "titre": "The Forest",
+        "type": "Pirate",
+        "lien": "https://mega.nz/folder/H0JUxDDb#2yurAlAoz-10Vyn1A7a1dg",
+        "liens": [
+          {
+            "label": "dossier Mega / Télécharger + / Steam",
+            "url": "https://mega.nz/folder/H0JUxDDb#2yurAlAoz-10Vyn1A7a1dg"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797524268511-502012.webp",
+        "date_ajout": "builtin"
+      }
+    },
+    "builtin-mods-apk-1": {
+      "categorie": "Mods & APK",
+      "sous_categorie": "Android APK",
+      "jeu": "Mods & APK — Pack 1",
+      "explication": "Carte de la page mods.html — modifie le titre, la description, les tags et le lien dans l'admin.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797677418697-502402.jpg",
+      "largeur_carte": 1,
+      "double_carte": false,
+      "ouvrir_details": true,
+      "tags": [
+        "Mods & APK",
+        "Android APK",
+        "Mods & APK — Pack 1",
+        "APK",
+        "Android",
+        "Mod"
+      ],
+      "wiki": "# ===== MODS & APK — PACK 1 =====\nAjoute ici les instructions d'installation ou de signature.\n# ===== FIN =====",
+      "publication": {
+        "titre": "Mods & APK — Pack 1",
+        "type": "APK",
+        "lien": "",
+        "liens": [],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797677418697-502402.jpg",
+        "date_ajout": "builtin"
+      }
+    },
+    "builtin-mods-apk-2": {
+      "categorie": "Mods & APK",
+      "sous_categorie": "Android APK",
+      "jeu": "Mods & APK — Pack 2",
+      "explication": "Deuxième carte de la page mods.html prête à personnaliser depuis l'admin.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797677597054-502402.jpg",
+      "largeur_carte": 2,
+      "double_carte": true,
+      "ouvrir_details": true,
+      "tags": [
+        "Mods & APK",
+        "Android APK",
+        "Mods & APK — Pack 2",
+        "APK",
+        "Mods"
+      ],
+      "wiki": "# ===== MODS & APK — PACK 2 =====\n# ===== FIN =====",
+      "publication": {
+        "titre": "Mods & APK — Pack 2",
+        "type": "Mods & APK",
+        "lien": "",
+        "liens": [],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797677597054-502402.jpg",
+        "date_ajout": "builtin"
+      }
+    }
+  },
+  "mods": [
+    {
+      "id": "emulation-injection-lua-2571",
+      "categorie": "Mods & APK",
+      "sous_categorie": "",
+      "jeu": "",
+      "explication": "Frida box / Mt Manager/ Winlator / Bionix /",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797677815431-502402.jpg",
+      "largeur_carte": 2,
+      "double_carte": true,
+      "ouvrir_details": true,
+      "wiki": "Émulation sur Android :\n​Winlator (et variantes Bionic / Box64 / Trio) : Un environnement d'exécution pour Android qui permet de lancer des applications et jeux Windows (x86 / x64) sur smartphone ou tablette via des couches de traduction/compatibilité (comme Box64/Wine/DXVK et les variantes optimisées/communautaires selon les builds).\n​MT Manager / APKTool M : Des utilitaires très utilisés sur Android pour explorer l'arborescence des fichiers, inspecter ou modifier des archives APK, éditer des ressources/XML ou du code (smali), et gérer les signatures/réassemblages d'applications.\n​Frida / Frida Box : Un framework d'instrumentation dynamique utilisé en reverse engineering et analyse d'applications pour observer, tracer ou modifier le comportement d'un programme à l'exécution (accrocher des fonctions, analyser des appels réseau ou des protections).",
+      "tags": [
+        "Mods & APK"
+      ],
+      "publication": {
+        "titre": "Emulation Injection Lua",
+        "type": "Ressource",
+        "lien": "",
+        "liens": [],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1797677815431-502402.jpg",
+        "date_ajout": "2026-12-19"
+      }
+    },
+    {
+      "id": "jeux-recomp-pc-android-ios-linux--1566",
+      "categorie": "Mods & APK",
+      "sous_categorie": "Site-Web",
+      "jeu": "Tout type Jeux Android",
+      "explication": "An1.com est une plateforme en ligne populaire et ancienne (domaine créé en 1998) spécialisée dans la distribution de jeux et d'applications Android, notamment des versions MOD (modifiées) offrant des fonctionnalités débloquées ou des ressources illimitées.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796557035692-495988.png",
+      "largeur_carte": 1,
+      "double_carte": false,
+      "ouvrir_details": false,
+      "wiki": "Cherché ,trouvé un jeu choisisé une version puis installé le mods avec (argents,pieces,vitesses,..) infinie et Profité.",
+      "tags": [
+        "Mods & APK",
+        "Site-Web",
+        "Tout type Jeux Android",
+        "Ressource ilimités"
+      ],
+      "publication": {
+        "titre": "Jeux Android (Mods)",
+        "type": "Mods & APK",
+        "lien": "https://an1.com/",
+        "liens": [
+          {
+            "label": "Ouvrir le Site Web",
+            "url": "https://an1.com/"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796557035692-495988.png",
+        "date_ajout": "2026-11-26"
+      }
+    },
+    {
+      "id": "jeux-recomp-pc-android-ios-linux--1860",
+      "categorie": "Pirate",
+      "sous_categorie": "",
+      "jeu": "Tout type Jeux",
+      "explication": "AllRecomps est un catalogue indépendant et gratuit qui recense les ports natifs et recompilations de jeux classiques de console pour PC. Le site agit comme une bibliothèque indexée plutôt qu'un site de téléchargement direct, fournissant des fiches détaillées pour chacun des 149 projets (chiffres de 2026) listés.",
+      "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796502144655-495974.png",
+      "largeur_carte": 2,
+      "double_carte": true,
+      "ouvrir_details": false,
+      "wiki": "",
+      "tags": [
+        "Pirate",
+        "Tout type Jeux",
+        "Nintendo",
+        "PlayStation",
+        "Xbox",
+        "Exe",
+        "Apk",
+        "IPA"
+      ],
+      "publication": {
+        "titre": "Jeux Recomp (PC, Android, IOS,Linux..)",
+        "type": "Pirate",
+        "lien": "https://allrecomps.com/",
+        "liens": [
+          {
+            "label": "Ouvrir la galerie de jeux",
+            "url": "https://allrecomps.com/"
+          }
+        ],
+        "image": "https://raw.githubusercontent.com/24vaztoodix24-lang/Script-roblox-Vaztoodix-RB/main/screenshot/1796502144655-495974.png",
+        "date_ajout": "2026-11-22"
+      }
+    }
+  ]
+}
